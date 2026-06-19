@@ -2,60 +2,60 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌍 Geo Quiz — Santiago y Luca</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🌍 Juego de Santiago y Luca</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);min-height:100vh;padding:1rem}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);min-height:100vh;padding:1rem;overflow-x:hidden}
 
-/* PANTALLA INICIO */
-#screen-start{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:95vh;text-align:center}
-.logo{font-size:72px;margin-bottom:8px;animation:float 3s ease-in-out infinite}
+/* ── PANTALLA SELECCIÓN ── */
+#screen-select{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:95vh;text-align:center}
+.logo{font-size:64px;animation:float 3s ease-in-out infinite;margin-bottom:8px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.title-main{font-size:32px;font-weight:800;color:#fff;margin-bottom:4px}
-.title-sub{font-size:16px;color:#a0c4e8;margin-bottom:2rem}
-.player-cards{display:flex;gap:16px;margin-bottom:2rem;flex-wrap:wrap;justify-content:center}
-.player-card{background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.15);border-radius:16px;padding:1.25rem 1.75rem;cursor:pointer;transition:all 0.2s;color:#fff;min-width:140px}
-.player-card:hover,.player-card.selected{background:rgba(24,95,165,0.6);border-color:#4a9eda;transform:translateY(-4px)}
-.player-card .avatar{font-size:40px;margin-bottom:8px}
-.player-card .pname{font-size:15px;font-weight:700}
-.player-card .pscore{font-size:12px;color:#a0c4e8;margin-top:2px}
-.vs-badge{display:flex;align-items:center;justify-content:center;color:#f0c040;font-weight:800;font-size:20px;padding:0 4px}
-.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem;max-width:420px;width:100%}
-.cat-btn{background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.2);border-radius:12px;padding:12px 8px;cursor:pointer;color:#fff;font-size:13px;font-weight:600;transition:all 0.15s;font-family:inherit}
-.cat-btn:hover,.cat-btn.active{background:rgba(24,95,165,0.7);border-color:#4a9eda}
-.cat-btn .ce{font-size:22px;display:block;margin-bottom:4px}
-.diff-row{display:flex;gap:10px;margin-bottom:1.5rem}
-.diff-btn{padding:8px 20px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:#ccc;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:all 0.15s}
-.diff-btn.active{background:#f0c040;color:#1a1a2e;border-color:#f0c040}
-.start-btn{padding:14px 48px;border-radius:99px;border:none;background:linear-gradient(135deg,#185FA5,#0f3460);color:#fff;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 20px rgba(24,95,165,0.5);transition:transform 0.15s}
-.start-btn:hover{transform:scale(1.04)}
+.main-title{font-size:28px;font-weight:800;color:#fff;margin-bottom:4px}
+.main-sub{font-size:14px;color:#a0c4e8;margin-bottom:2.5rem}
+.player-select{display:flex;flex-direction:column;gap:16px;width:100%;max-width:340px}
+.player-big-btn{border-radius:20px;padding:1.5rem;cursor:pointer;border:none;display:flex;align-items:center;gap:16px;text-align:left;font-family:inherit;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+.player-big-btn:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.4)}
+.btn-santiago{background:linear-gradient(135deg,#185FA5,#0c447c)}
+.btn-luca{background:linear-gradient(135deg,#a855f7,#7c3aed)}
+.pbtn-avatar{font-size:52px;flex-shrink:0}
+.pbtn-info{color:#fff}
+.pbtn-name{font-size:22px;font-weight:800}
+.pbtn-age{font-size:13px;opacity:0.8;margin-top:2px}
+.pbtn-desc{font-size:12px;opacity:0.7;margin-top:4px}
+.records-mini{margin-top:1.5rem;display:flex;gap:10px;justify-content:center}
+.rec-mini{background:rgba(255,255,255,0.1);border-radius:10px;padding:8px 16px;color:#f0c040;font-size:13px;font-weight:700}
 
-/* JUEGO */
-#screen-game{display:none;max-width:560px;margin:0 auto;padding-top:0.5rem}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+/* ── JUEGO SANTIAGO ── */
+#screen-santiago{display:none;max-width:560px;margin:0 auto;padding-top:0.5rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .player-indicator{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border-radius:99px;padding:6px 14px;color:#fff;font-size:14px;font-weight:600}
-.player-indicator .av{font-size:20px}
 .timer-ring{position:relative;width:44px;height:44px}
 .timer-ring svg{transform:rotate(-90deg)}
-.timer-ring .bg{fill:none;stroke:rgba(255,255,255,0.15);stroke-width:3}
-.timer-ring .fg{fill:none;stroke:#f0c040;stroke-width:3;stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke 0.5s}
+.timer-bg{fill:none;stroke:rgba(255,255,255,0.15);stroke-width:3}
+.timer-fg{fill:none;stroke:#f0c040;stroke-width:3;stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke 0.5s}
 .timer-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:13px;font-weight:700}
-.score-row{display:flex;gap:8px;margin-bottom:12px}
-.score-box{flex:1;background:rgba(255,255,255,0.08);border-radius:10px;padding:8px 12px;text-align:center;border:1.5px solid transparent}
-.score-box.active-player{border-color:#f0c040}
-.score-box .sb-name{font-size:11px;color:#a0c4e8;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
-.score-box .sb-score{font-size:20px;font-weight:800;color:#fff}
-.progress{height:5px;background:rgba(255,255,255,0.1);border-radius:3px;margin-bottom:14px}
+.score-solo{background:rgba(255,255,255,0.1);border-radius:10px;padding:8px 16px;text-align:center;margin-bottom:10px;color:#fff}
+.score-solo .sl{font-size:11px;color:#a0c4e8;font-weight:600;text-transform:uppercase}
+.score-solo .sv{font-size:24px;font-weight:800}
+.progress{height:5px;background:rgba(255,255,255,0.1);border-radius:3px;margin-bottom:12px}
 .progress-fill{height:5px;background:linear-gradient(90deg,#185FA5,#4a9eda);border-radius:3px;transition:width 0.4s}
-.qcard{background:rgba(255,255,255,0.95);border-radius:16px;padding:1.25rem;margin-bottom:12px}
-.qcard .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:#e8f0fb;color:#185FA5;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
-.qcard .diff-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;margin-left:6px;margin-bottom:8px}
+.streak-banner{text-align:center;font-size:13px;color:#f0c040;font-weight:700;height:20px;margin-bottom:6px}
+.qcard{background:rgba(255,255,255,0.97);border-radius:16px;padding:1.25rem;margin-bottom:10px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;margin-right:4px}
+.badge-geo{background:#e8f0fb;color:#185FA5}
+.badge-hist{background:#f5e6ff;color:#6600aa}
+.badge-mat{background:#fff0e6;color:#c05000}
+.badge-ing{background:#e6fff0;color:#006630}
+.badge-ani{background:#fff8e0;color:#8a6000}
+.badge-cien{background:#e0f7ff;color:#006688}
+.diff-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:6px}
 .diff-badge.facil{background:#d4edda;color:#155724}
 .diff-badge.medio{background:#fff3cd;color:#856404}
 .diff-badge.dificil{background:#f8d7da;color:#721c24}
-.qcard .qemoji{font-size:40px;margin-bottom:8px;display:block}
-.qcard .qtext{font-size:17px;font-weight:700;color:#1a1a2e;line-height:1.4;margin-bottom:1rem}
+.qemoji{font-size:38px;margin-bottom:8px;display:block}
+.qtext{font-size:17px;font-weight:700;color:#1a1a2e;line-height:1.4;margin-bottom:1rem}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:400px){.opts{grid-template-columns:1fr}}
 .opt{padding:12px 14px;border-radius:10px;border:1.5px solid #dee2e6;background:#fff;cursor:pointer;font-size:14px;color:#333;text-align:left;transition:all 0.15s;font-family:inherit;font-weight:500}
@@ -71,561 +71,528 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .next-btn{width:100%;margin-top:10px;padding:12px;border-radius:10px;border:none;background:#185FA5;color:#fff;cursor:pointer;font-size:15px;font-family:inherit;font-weight:700;display:none;transition:background 0.15s}
 .next-btn:hover{background:#0c447c}
 .next-btn.show{display:block}
-.streak-banner{text-align:center;font-size:13px;color:#f0c040;font-weight:700;height:20px;margin-bottom:6px}
+.cat-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;justify-content:center}
+.cat-pill{padding:6px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:#ccc;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;transition:all 0.15s}
+.cat-pill.active{background:rgba(24,95,165,0.7);border-color:#4a9eda;color:#fff}
+.diff-row-s{display:flex;gap:8px;margin-bottom:1rem;justify-content:center;flex-wrap:wrap}
+.diff-pill{padding:6px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:#ccc;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;transition:all 0.15s}
+.diff-pill.active{background:#f0c040;color:#1a1a2e;border-color:#f0c040}
+.start-s-btn{width:100%;max-width:340px;padding:14px;border-radius:99px;border:none;background:linear-gradient(135deg,#185FA5,#0c447c);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:10px;box-shadow:0 4px 20px rgba(24,95,165,0.4)}
+.back-menu-btn{padding:8px 20px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:#ccc;cursor:pointer;font-size:13px;font-family:inherit;font-weight:600}
 
-/* MAPA INTERACTIVO */
-#screen-map{display:none;max-width:560px;margin:0 auto;padding-top:0.5rem}
-.map-top{text-align:center;margin-bottom:1rem}
-.map-top h2{color:#fff;font-size:20px;font-weight:700}
-.map-top p{color:#a0c4e8;font-size:14px;margin-top:4px}
-.map-question{background:rgba(255,255,255,0.95);border-radius:16px;padding:1rem 1.25rem;margin-bottom:12px;text-align:center}
-.map-question .mq-emoji{font-size:36px}
-.map-question .mq-text{font-size:16px;font-weight:700;color:#1a1a2e;margin-top:6px}
-.map-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.map-country{background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.2);border-radius:10px;padding:10px 6px;cursor:pointer;text-align:center;color:#fff;font-size:12px;font-weight:600;transition:all 0.15s}
-.map-country:hover:not(.disabled){background:rgba(24,95,165,0.5);border-color:#4a9eda;transform:translateY(-2px)}
-.map-country .flag{font-size:24px;display:block;margin-bottom:4px}
-.map-country.correct-map{background:rgba(40,167,69,0.4);border-color:#28a745}
-.map-country.wrong-map{background:rgba(220,53,69,0.3);border-color:#dc3545}
-.map-country.disabled{cursor:default}
-.map-score{background:rgba(255,255,255,0.1);border-radius:10px;padding:10px;text-align:center;color:#fff;font-size:14px;margin-bottom:12px}
-.back-btn{width:100%;padding:12px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:#fff;cursor:pointer;font-size:14px;font-family:inherit;font-weight:600}
+/* ── MENÚ SANTIAGO ── */
+#screen-santiago-menu{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:95vh;text-align:center}
+.smenu-title{font-size:24px;font-weight:800;color:#fff;margin-bottom:4px}
+.smenu-sub{font-size:13px;color:#a0c4e8;margin-bottom:1.5rem}
+.smenu-record{background:rgba(255,255,255,0.1);border-radius:10px;padding:8px 20px;color:#f0c040;font-size:14px;font-weight:700;margin-bottom:1.5rem}
 
-/* FIN */
-#screen-end{display:none;max-width:500px;margin:0 auto;text-align:center;padding:2rem 1rem}
-.end-trophy{font-size:80px;animation:float 2s ease-in-out infinite;margin-bottom:12px}
-.end-title{font-size:26px;font-weight:800;color:#fff;margin-bottom:8px}
-.end-scores{display:flex;gap:12px;justify-content:center;margin:1.5rem 0;flex-wrap:wrap}
-.end-score-box{background:rgba(255,255,255,0.1);border-radius:14px;padding:1rem 1.5rem;min-width:120px}
-.end-score-box .esb-av{font-size:32px;margin-bottom:4px}
-.end-score-box .esb-name{font-size:13px;color:#a0c4e8;font-weight:600}
-.end-score-box .esb-pts{font-size:28px;font-weight:800;color:#fff}
-.end-score-box .esb-record{font-size:11px;color:#f0c040;margin-top:2px}
+/* ── JUEGO LUCA ── */
+#screen-luca{display:none;max-width:500px;margin:0 auto;padding-top:0.5rem}
+.luca-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.luca-player{display:flex;align-items:center;gap:8px;background:rgba(168,85,247,0.3);border-radius:99px;padding:8px 16px;color:#fff;font-size:15px;font-weight:700;border:1.5px solid rgba(168,85,247,0.5)}
+.luca-stars{display:flex;gap:4px;font-size:22px}
+.luca-progress{height:8px;background:rgba(255,255,255,0.15);border-radius:4px;margin-bottom:16px}
+.luca-progress-fill{height:8px;background:linear-gradient(90deg,#a855f7,#f0c040);border-radius:4px;transition:width 0.5s}
+/* Pregunta Luca */
+.luca-question{background:rgba(255,255,255,0.97);border-radius:20px;padding:1.5rem;margin-bottom:14px;text-align:center}
+.luca-question-emoji{font-size:80px;display:block;margin-bottom:12px;animation:bounce 1s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.luca-question-text{font-size:22px;font-weight:800;color:#1a1a2e;line-height:1.3}
+/* Opciones Luca — solo emojis grandes */
+.luca-opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.luca-opt{background:rgba(255,255,255,0.95);border-radius:20px;padding:1rem 0.5rem;cursor:pointer;border:3px solid rgba(255,255,255,0.3);text-align:center;transition:all 0.15s;display:flex;flex-direction:column;align-items:center;gap:8px}
+.luca-opt:hover:not(.disabled){transform:scale(1.06);border-color:#a855f7;box-shadow:0 6px 20px rgba(168,85,247,0.3)}
+.luca-opt .lopt-emoji{font-size:64px;line-height:1}
+.luca-opt .lopt-label{font-size:16px;font-weight:700;color:#333}
+.luca-opt.correct-l{background:#d4edda;border-color:#28a745;transform:scale(1.06)}
+.luca-opt.wrong-l{background:#f8d7da;border-color:#dc3545;opacity:0.7}
+.luca-opt.disabled{cursor:default}
+/* Feedback Luca — grande y visual */
+.luca-feedback{text-align:center;font-size:48px;margin-bottom:10px;display:none;animation:pop 0.3s ease-out}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.luca-feedback.show{display:block}
+.luca-next{width:100%;padding:16px;border-radius:99px;border:none;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit;display:none;transition:transform 0.15s}
+.luca-next.show{display:block}
+.luca-next:hover{transform:scale(1.03)}
+/* Menú Luca */
+#screen-luca-menu{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:95vh;text-align:center}
+.luca-menu-title{font-size:26px;font-weight:800;color:#fff;margin-bottom:6px}
+.luca-cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:320px;width:100%;margin-bottom:1.5rem}
+.luca-cat-btn{background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);border-radius:16px;padding:1rem;cursor:pointer;color:#fff;font-size:13px;font-weight:700;font-family:inherit;transition:all 0.15s}
+.luca-cat-btn .lce{font-size:32px;display:block;margin-bottom:6px}
+.luca-cat-btn:hover,.luca-cat-btn.active{background:rgba(168,85,247,0.5);border-color:#a855f7;transform:translateY(-3px)}
+.luca-start-btn{width:100%;max-width:280px;padding:16px;border-radius:99px;border:none;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 20px rgba(168,85,247,0.4);margin-bottom:12px}
+
+/* ── FIN SANTIAGO ── */
+#screen-end-s{display:none;max-width:460px;margin:0 auto;text-align:center;padding:2rem 1rem}
+/* ── FIN LUCA ── */
+#screen-end-l{display:none;max-width:460px;margin:0 auto;text-align:center;padding:2rem 1rem}
+.end-trophy{font-size:80px;animation:float 2s ease-in-out infinite;margin-bottom:10px}
+.end-name{font-size:26px;font-weight:800;color:#fff;margin-bottom:6px}
+.end-score-big{font-size:48px;font-weight:800;margin-bottom:8px}
+.end-score-s{color:#4a9eda}
+.end-score-l{color:#c084fc}
+.end-stars-row{font-size:40px;margin-bottom:12px;letter-spacing:4px}
 .end-msg{font-size:15px;color:#a0c4e8;margin-bottom:1.5rem;line-height:1.5}
 .end-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.end-btn{padding:12px 28px;border-radius:99px;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform 0.15s}
-.end-btn:hover{transform:scale(1.04)}
-.end-btn.primary{background:#185FA5;color:#fff}
-.end-btn.secondary{background:rgba(255,255,255,0.15);color:#fff;border:1.5px solid rgba(255,255,255,0.3)}
-.confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
-
-/* RECORDS */
-.records-section{margin-top:1.5rem;background:rgba(255,255,255,0.08);border-radius:14px;padding:1rem}
-.records-section h3{color:#f0c040;font-size:15px;font-weight:700;margin-bottom:10px}
-.record-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.1);color:#fff;font-size:13px}
-.record-row:last-child{border-bottom:none}
-
-/* UTIL */
-.hidden{display:none!important}
+.end-btn-s{padding:12px 28px;border-radius:99px;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform 0.15s;background:#185FA5;color:#fff}
+.end-btn-l{padding:12px 28px;border-radius:99px;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform 0.15s;background:#a855f7;color:#fff}
+.end-btn-menu{padding:12px 28px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:#fff;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;transition:transform 0.15s}
+.end-btn-s:hover,.end-btn-l:hover,.end-btn-menu:hover{transform:scale(1.04)}
+.record-badge{background:rgba(240,192,64,0.2);border:1.5px solid #f0c040;border-radius:10px;padding:8px 16px;color:#f0c040;font-size:14px;font-weight:700;margin-bottom:1rem;display:none}
+.record-badge.show{display:block}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
 </style>
 </head>
 <body>
 
-<!-- PANTALLA INICIO -->
-<div id="screen-start">
-  <div class="logo">🌍</div>
-  <div class="title-main">Geo Quiz</div>
-  <div class="title-sub">El juego de geografía e historia</div>
-
-  <div class="player-cards">
-    <div class="player-card selected" id="card-s" onclick="selectPlayer('santiago')">
-      <div class="avatar">🧒</div>
-      <div class="pname">Santiago</div>
-      <div class="pscore" id="pscore-santiago">Record: 0 pts</div>
-    </div>
-    <div class="vs-badge">VS</div>
-    <div class="player-card" id="card-l" onclick="selectPlayer('luca')">
-      <div class="avatar">👦</div>
-      <div class="pname">Luca</div>
-      <div class="pscore" id="pscore-luca">Record: 0 pts</div>
-    </div>
+<!-- SELECCIÓN DE JUGADOR -->
+<div id="screen-select">
+  <div class="logo">🎮</div>
+  <div class="main-title">¿Quién va a jugar?</div>
+  <div class="main-sub">Toca tu nombre para empezar</div>
+  <div class="player-select">
+    <button class="player-big-btn btn-santiago" onclick="goSantiago()">
+      <div class="pbtn-avatar">🧒</div>
+      <div class="pbtn-info">
+        <div class="pbtn-name">Santiago</div>
+        <div class="pbtn-age">7 años</div>
+        <div class="pbtn-desc">Geografía · Historia · Matemáticas · Inglés · Ciencias</div>
+      </div>
+    </button>
+    <button class="player-big-btn btn-luca" onclick="goLuca()">
+      <div class="pbtn-avatar">👦</div>
+      <div class="pbtn-info">
+        <div class="pbtn-name">Luca</div>
+        <div class="pbtn-age">4 años</div>
+        <div class="pbtn-desc">Emojis · Colores · Animales · Números · Formas</div>
+      </div>
+    </button>
   </div>
-
-  <div class="cat-grid">
-    <button class="cat-btn active" onclick="toggleCat('all',this)"><span class="ce">🌐</span>Todo</button>
-    <button class="cat-btn" onclick="toggleCat('capitales',this)"><span class="ce">🏙️</span>Capitales</button>
-    <button class="cat-btn" onclick="toggleCat('paises',this)"><span class="ce">🗺️</span>Países</button>
-    <button class="cat-btn" onclick="toggleCat('historia',this)"><span class="ce">📜</span>Historia</button>
-    <button class="cat-btn" onclick="toggleCat('banderas',this)"><span class="ce">🚩</span>Banderas</button>
-    <button class="cat-btn" onclick="toggleCat('animales',this)"><span class="ce">🦁</span>Animales</button>
+  <div class="records-mini">
+    <div class="rec-mini">🧒 Record: <span id="rec-s-mini">0</span> pts</div>
+    <div class="rec-mini">👦 ⭐ <span id="rec-l-mini">0</span> estrellas</div>
   </div>
-
-  <div class="diff-row">
-    <button class="diff-btn active" onclick="setDiff('facil',this)">😊 Fácil</button>
-    <button class="diff-btn" onclick="setDiff('medio',this)">🤔 Medio</button>
-    <button class="diff-btn" onclick="setDiff('dificil',this)">🔥 Difícil</button>
-  </div>
-
-  <button class="start-btn" onclick="startGame()">¡Jugar! 🚀</button>
-  <br>
-  <button class="diff-btn" style="margin-top:12px;border-color:#f0c040;color:#f0c040" onclick="showMap()">🗺️ Modo Mapa</button>
 </div>
 
-<!-- PANTALLA JUEGO -->
-<div id="screen-game">
+<!-- MENÚ SANTIAGO -->
+<div id="screen-santiago-menu">
+  <div style="font-size:52px;margin-bottom:8px">🧒</div>
+  <div class="smenu-title">¡Hola Santiago!</div>
+  <div class="smenu-sub">Elige categoría y dificultad</div>
+  <div class="smenu-record">🏅 Tu record: <span id="rec-s-menu">0</span> pts</div>
+  <div class="cat-row" id="s-cats">
+    <button class="cat-pill active" onclick="setSCat('all',this)">🌐 Todo</button>
+    <button class="cat-pill" onclick="setSCat('capitales',this)">🏙️ Capitales</button>
+    <button class="cat-pill" onclick="setSCat('paises',this)">🗺️ Países</button>
+    <button class="cat-pill" onclick="setSCat('historia',this)">📜 Historia</button>
+    <button class="cat-pill" onclick="setSCat('banderas',this)">🚩 Banderas</button>
+    <button class="cat-pill" onclick="setSCat('animales',this)">🦁 Animales</button>
+    <button class="cat-pill" onclick="setSCat('mates',this)">🔢 Mates</button>
+    <button class="cat-pill" onclick="setSCat('ingles',this)">🇬🇧 Inglés</button>
+    <button class="cat-pill" onclick="setSCat('ciencias',this)">🔬 Ciencias</button>
+  </div>
+  <div class="diff-row-s">
+    <button class="diff-pill active" onclick="setSDiff('facil',this)">😊 Fácil</button>
+    <button class="diff-pill" onclick="setSDiff('medio',this)">🤔 Medio</button>
+    <button class="diff-pill" onclick="setSDiff('dificil',this)">🔥 Difícil</button>
+  </div>
+  <button class="start-s-btn" onclick="startSantiago()">¡A jugar! 🚀</button>
+  <button class="back-menu-btn" onclick="showSelect()">← Volver</button>
+</div>
+
+<!-- JUEGO SANTIAGO -->
+<div id="screen-santiago">
   <div class="topbar">
-    <div class="player-indicator">
-      <span class="av" id="cur-avatar">🧒</span>
-      <span id="cur-name">Santiago</span>
-    </div>
+    <div class="player-indicator"><span>🧒</span><span>Santiago</span></div>
     <div class="timer-ring">
-      <svg width="44" height="44" viewBox="0 0 44 44">
-        <circle class="bg" cx="22" cy="22" r="18"/>
-        <circle class="fg" id="timer-circle" cx="22" cy="22" r="18"/>
-      </svg>
-      <div class="timer-num" id="timer-num">15</div>
+      <svg width="44" height="44" viewBox="0 0 44 44"><circle class="timer-bg" cx="22" cy="22" r="18"/><circle class="timer-fg" id="s-timer-circle" cx="22" cy="22" r="18"/></svg>
+      <div class="timer-num" id="s-timer-num">20</div>
     </div>
   </div>
-
-  <div class="score-row">
-    <div class="score-box active-player" id="sbox-santiago">
-      <div class="sb-name">🧒 Santiago</div>
-      <div class="sb-score" id="gs-santiago">0</div>
-    </div>
-    <div class="score-box" id="sbox-luca">
-      <div class="sb-name">👦 Luca</div>
-      <div class="sb-score" id="gs-luca">0</div>
-    </div>
-  </div>
-
-  <div class="streak-banner" id="streak-banner"></div>
-  <div class="progress"><div class="progress-fill" id="prog" style="width:0%"></div></div>
-
+  <div class="score-solo"><div class="sl">Puntos</div><div class="sv" id="s-score">0</div></div>
+  <div class="streak-banner" id="s-streak"></div>
+  <div class="progress"><div class="progress-fill" id="s-prog" style="width:0%"></div></div>
   <div class="qcard">
-    <div>
-      <span class="badge" id="q-cat-badge">Geografía</span>
-      <span class="diff-badge" id="q-diff-badge">Fácil</span>
-    </div>
-    <span class="qemoji" id="q-emoji">🗺️</span>
-    <div class="qtext" id="q-text">Cargando...</div>
-    <div class="opts" id="opts"></div>
-    <div class="feedback" id="feedback"></div>
-    <button class="next-btn" id="next-btn" onclick="nextQ()">Siguiente →</button>
+    <div><span class="badge badge-geo" id="s-cat-badge">Cat</span><span class="diff-badge facil" id="s-diff-badge">Fácil</span></div>
+    <span class="qemoji" id="s-emoji">🗺️</span>
+    <div class="qtext" id="s-qtext">...</div>
+    <div class="opts" id="s-opts"></div>
+    <div class="feedback" id="s-feedback"></div>
+    <button class="next-btn" id="s-next" onclick="sNextQ()">Siguiente →</button>
   </div>
 </div>
 
-<!-- MODO MAPA -->
-<div id="screen-map">
-  <div class="map-top">
-    <h2>🗺️ Modo Mapa</h2>
-    <p>Encuentra el país correcto</p>
+<!-- MENÚ LUCA -->
+<div id="screen-luca-menu">
+  <div style="font-size:60px;margin-bottom:8px;animation:bounce 1.5s ease-in-out infinite">👦</div>
+  <div class="luca-menu-title">¡Hola Luca! 🌟</div>
+  <div style="font-size:13px;color:#c084fc;margin-bottom:1.5rem">¿Qué quieres aprender hoy?</div>
+  <div class="luca-cat-grid">
+    <button class="luca-cat-btn active" onclick="setLCat('todo',this)"><span class="lce">🌈</span>Todo</button>
+    <button class="luca-cat-btn" onclick="setLCat('animales',this)"><span class="lce">🦁</span>Animales</button>
+    <button class="luca-cat-btn" onclick="setLCat('colores',this)"><span class="lce">🎨</span>Colores</button>
+    <button class="luca-cat-btn" onclick="setLCat('numeros',this)"><span class="lce">🔢</span>Números</button>
+    <button class="luca-cat-btn" onclick="setLCat('frutas',this)"><span class="lce">🍎</span>Frutas</button>
+    <button class="luca-cat-btn" onclick="setLCat('formas',this)"><span class="lce">⭐</span>Formas</button>
+    <button class="luca-cat-btn" onclick="setLCat('cuerpo',this)"><span class="lce">👁️</span>Cuerpo</button>
+    <button class="luca-cat-btn" onclick="setLCat('vehiculos',this)"><span class="lce">🚗</span>Vehículos</button>
   </div>
-  <div class="map-question" id="map-question">
-    <div class="mq-emoji" id="mq-emoji">🌍</div>
-    <div class="mq-text" id="mq-text">¿Cuál es...?</div>
-  </div>
-  <div class="map-score" id="map-score">Aciertos: 0 | Preguntas: 0</div>
-  <div class="map-grid" id="map-grid"></div>
-  <button class="back-btn" onclick="showStart()">← Volver al menú</button>
+  <button class="luca-start-btn" onclick="startLuca()">¡Jugar! 🎉</button>
+  <button class="back-menu-btn" onclick="showSelect()">← Volver</button>
 </div>
 
-<!-- PANTALLA FIN -->
-<div id="screen-end">
-  <canvas class="confetti" id="confetti-canvas"></canvas>
-  <div class="end-trophy" id="end-trophy">🏆</div>
-  <div class="end-title" id="end-title">¡Fin del juego!</div>
-  <div class="end-scores">
-    <div class="end-score-box">
-      <div class="esb-av">🧒</div>
-      <div class="esb-name">Santiago</div>
-      <div class="esb-pts" id="end-pts-s">0</div>
-      <div class="esb-record" id="end-rec-s"></div>
-    </div>
-    <div class="end-score-box">
-      <div class="esb-av">👦</div>
-      <div class="esb-name">Luca</div>
-      <div class="esb-pts" id="end-pts-l">0</div>
-      <div class="esb-record" id="end-rec-l"></div>
-    </div>
+<!-- JUEGO LUCA -->
+<div id="screen-luca">
+  <div class="luca-topbar">
+    <div class="luca-player"><span>👦</span><span>Luca</span></div>
+    <div class="luca-stars" id="l-stars">⭐⭐⭐⭐⭐</div>
   </div>
-  <div class="end-msg" id="end-msg"></div>
+  <div class="luca-progress"><div class="luca-progress-fill" id="l-prog" style="width:0%"></div></div>
+  <div class="luca-question">
+    <span class="luca-question-emoji" id="l-qemoji">🦁</span>
+    <div class="luca-question-text" id="l-qtext">¿Cuál es el león?</div>
+  </div>
+  <div class="luca-feedback" id="l-feedback">🎉</div>
+  <div class="luca-opts" id="l-opts"></div>
+  <button class="luca-next" id="l-next" onclick="lNextQ()" style="background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;border-radius:99px;font-size:18px;font-weight:800;padding:14px">¡Siguiente! →</button>
+</div>
+
+<!-- FIN SANTIAGO -->
+<div id="screen-end-s">
+  <canvas id="confetti-s"></canvas>
+  <div class="end-trophy" id="end-trophy-s">🏆</div>
+  <div class="end-name">¡Bien hecho, Santiago!</div>
+  <div class="end-score-big end-score-s" id="end-s-pts">0 pts</div>
+  <div class="record-badge" id="s-rec-badge">🏅 ¡Nuevo record!</div>
+  <div class="end-msg" id="end-s-msg"></div>
   <div class="end-btns">
-    <button class="end-btn primary" onclick="startGame()">🔄 Jugar de nuevo</button>
-    <button class="end-btn secondary" onclick="showStart()">🏠 Menú</button>
+    <button class="end-btn-s" onclick="startSantiago()">🔄 Jugar de nuevo</button>
+    <button class="end-btn-menu" onclick="showSelect()">🏠 Menú</button>
   </div>
-  <div class="records-section">
-    <h3>🏅 Tabla de Records</h3>
-    <div id="records-list"></div>
+</div>
+
+<!-- FIN LUCA -->
+<div id="screen-end-l">
+  <canvas id="confetti-l"></canvas>
+  <div class="end-trophy" id="end-trophy-l">🌟</div>
+  <div class="end-name">¡Muy bien, Luca!</div>
+  <div class="end-stars-row" id="end-l-stars">⭐⭐⭐⭐⭐</div>
+  <div class="record-badge" id="l-rec-badge" style="border-color:#a855f7;color:#a855f7;background:rgba(168,85,247,0.15)">🌟 ¡Nuevo record!</div>
+  <div class="end-msg" id="end-l-msg"></div>
+  <div class="end-btns">
+    <button class="end-btn-l" onclick="startLuca()">🔄 Jugar de nuevo</button>
+    <button class="end-btn-menu" onclick="showSelect()">🏠 Menú</button>
   </div>
 </div>
 
 <script>
-const QUESTIONS = [
-  // FÁCIL - CAPITALES
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇫🇷',q:'¿Cuál es la capital de Francia?',opts:['París','Lyon','Marsella','Niza'],ans:0},
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇧🇷',q:'¿Cuál es la capital de Brasil?',opts:['São Paulo','Río de Janeiro','Brasilia','Salvador'],ans:2},
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇨🇴',q:'¿Cuál es la capital de Colombia?',opts:['Medellín','Bogotá','Cali','Cartagena'],ans:1},
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇯🇵',q:'¿Cuál es la capital de Japón?',opts:['Osaka','Kioto','Tokio','Hiroshima'],ans:2},
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇲🇽',q:'¿Cuál es la capital de México?',opts:['Guadalajara','Ciudad de México','Monterrey','Puebla'],ans:1},
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇨🇦',q:'¿Cuál es la capital de Canadá?',opts:['Toronto','Vancouver','Montreal','Ottawa'],ans:3},
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇮🇹',q:'¿Cuál es la capital de Italia?',opts:['Milán','Venecia','Roma','Nápoles'],ans:2},
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇨🇳',q:'¿Cuál es la capital de China?',opts:['Shanghái','Hong Kong','Pekín','Guangzhou'],ans:2},
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇦🇷',q:'¿Cuál es la capital de Argentina?',opts:['Córdoba','Rosario','Buenos Aires','Mendoza'],ans:2},
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇵🇪',q:'¿Cuál es la capital de Perú?',opts:['Arequipa','Cusco','Lima','Trujillo'],ans:2},
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇺🇸',q:'¿Cuál es la capital de Estados Unidos?',opts:['Nueva York','Los Ángeles','Washington D.C.','Chicago'],ans:2},
-  {cat:'capitales',catL:'Capitales',diff:'facil',emoji:'🇪🇸',q:'¿Cuál es la capital de España?',opts:['Barcelona','Sevilla','Valencia','Madrid'],ans:3},
-  // MEDIO - CAPITALES
-  {cat:'capitales',catL:'Capitales',diff:'medio',emoji:'🇪🇬',q:'¿Cuál es la capital de Egipto?',opts:['Alejandría','El Cairo','Luxor','Asuán'],ans:1},
-  {cat:'capitales',catL:'Capitales',diff:'medio',emoji:'🇦🇺',q:'¿Cuál es la capital de Australia?',opts:['Sídney','Melbourne','Canberra','Brisbane'],ans:2},
-  {cat:'capitales',catL:'Capitales',diff:'medio',emoji:'🇷🇺',q:'¿Cuál es la capital de Rusia?',opts:['San Petersburgo','Moscú','Vladivostok','Novosibirsk'],ans:1},
-  {cat:'capitales',catL:'Capitales',diff:'medio',emoji:'🇿🇦',q:'¿Cuál es la capital de Sudáfrica?',opts:['Ciudad del Cabo','Johannesburgo','Pretoria','Durban'],ans:2},
-  {cat:'capitales',catL:'Capitales',diff:'medio',emoji:'🇳🇬',q:'¿Cuál es la capital de Nigeria?',opts:['Lagos','Kano','Ibadán','Abuja'],ans:3},
-  {cat:'capitales',catL:'Capitales',diff:'medio',emoji:'🇹🇭',q:'¿Cuál es la capital de Tailandia?',opts:['Phuket','Bangkok','Chiang Mai','Pattaya'],ans:1},
-  // DIFÍCIL - CAPITALES
-  {cat:'capitales',catL:'Capitales',diff:'dificil',emoji:'🇰🇿',q:'¿Cuál es la capital de Kazajistán?',opts:['Almaty','Astana','Shymkent','Karaganda'],ans:1},
-  {cat:'capitales',catL:'Capitales',diff:'dificil',emoji:'🇲🇳',q:'¿Cuál es la capital de Mongolia?',opts:['Darhan','Erdenet','Ulán Bator','Khovd'],ans:2},
-
-  // FÁCIL - PAÍSES
-  {cat:'paises',catL:'Países',diff:'facil',emoji:'🌍',q:'¿Cuál es el país más grande del mundo?',opts:['China','Canadá','Rusia','Estados Unidos'],ans:2},
-  {cat:'paises',catL:'Países',diff:'facil',emoji:'🌊',q:'¿Cuál es el océano más grande del mundo?',opts:['Atlántico','Pacífico','Índico','Ártico'],ans:1},
-  {cat:'paises',catL:'Países',diff:'facil',emoji:'🏔️',q:'¿En qué continente está el Monte Everest?',opts:['África','Europa','América del Sur','Asia'],ans:3},
-  {cat:'paises',catL:'Países',diff:'facil',emoji:'🌎',q:'¿Cuántos continentes hay en el mundo?',opts:['5','6','7','8'],ans:2},
-  {cat:'paises',catL:'Países',diff:'facil',emoji:'🏝️',q:'¿Cuál es el país más pequeño del mundo?',opts:['Mónaco','San Marino','Ciudad del Vaticano','Liechtenstein'],ans:2},
-  {cat:'paises',catL:'Países',diff:'facil',emoji:'🐘',q:'¿Cuál es el continente más grande del mundo?',opts:['África','América','Europa','Asia'],ans:3},
-  {cat:'paises',catL:'Países',diff:'facil',emoji:'❄️',q:'¿Cuál es el continente más frío del mundo?',opts:['Ártico','Antártida','Europa','Asia'],ans:1},
-  // MEDIO - PAÍSES
-  {cat:'paises',catL:'Países',diff:'medio',emoji:'🌋',q:'¿En qué continente está el río Amazonas?',opts:['África','Asia','América del Norte','América del Sur'],ans:3},
-  {cat:'paises',catL:'Países',diff:'medio',emoji:'🗺️',q:'¿Qué país tiene más población en el mundo?',opts:['Estados Unidos','India','China','Indonesia'],ans:1},
-  {cat:'paises',catL:'Países',diff:'medio',emoji:'🏔️',q:'¿En qué país está el desierto del Sahara?',opts:['Solo en Egipto','Varios países africanos','Arabia Saudita','Irán'],ans:1},
-  {cat:'paises',catL:'Países',diff:'medio',emoji:'🌊',q:'¿Cuántos océanos tiene el planeta Tierra?',opts:['3','4','5','6'],ans:2},
-  {cat:'paises',catL:'Países',diff:'medio',emoji:'🗾',q:'¿Qué país tiene más islas en el mundo?',opts:['Japón','Indonesia','Filipinas','Suecia'],ans:3},
-  // DIFÍCIL - PAÍSES
-  {cat:'paises',catL:'Países',diff:'dificil',emoji:'📏',q:'¿Cuál es el país más largo del mundo de norte a sur?',opts:['Rusia','Brasil','Chile','Argentina'],ans:2},
-  {cat:'paises',catL:'Países',diff:'dificil',emoji:'🌍',q:'¿Cuántos países hay en África?',opts:['44','54','64','74'],ans:1},
-
-  // FÁCIL - HISTORIA
-  {cat:'historia',catL:'Historia',diff:'facil',emoji:'⚓',q:'¿En qué año llegó Cristóbal Colón a América?',opts:['1488','1492','1500','1510'],ans:1},
-  {cat:'historia',catL:'Historia',diff:'facil',emoji:'🏺',q:'¿Dónde se construyeron las pirámides más famosas?',opts:['México','Grecia','Egipto','Perú'],ans:2},
-  {cat:'historia',catL:'Historia',diff:'facil',emoji:'🦕',q:'¿Hace cuánto tiempo vivieron los dinosaurios?',opts:['1 millón de años','65 millones de años','100 millones de años','200 millones de años'],ans:1},
-  {cat:'historia',catL:'Historia',diff:'facil',emoji:'🌟',q:'¿Qué civilización construyó Machu Picchu?',opts:['Maya','Azteca','Inca','Olmeca'],ans:2},
-  {cat:'historia',catL:'Historia',diff:'facil',emoji:'🏛️',q:'¿Dónde estaba el Imperio Azteca?',opts:['Perú','Colombia','México','Guatemala'],ans:2},
-  // MEDIO - HISTORIA
-  {cat:'historia',catL:'Historia',diff:'medio',emoji:'🧭',q:'¿De qué país era Cristóbal Colón?',opts:['España','Portugal','Italia','Francia'],ans:2},
-  {cat:'historia',catL:'Historia',diff:'medio',emoji:'👑',q:'¿Qué reyes financiaron el viaje de Colón?',opts:['Felipe II y María','Fernando e Isabel','Carlos I y Juana','Pedro y Ana'],ans:1},
-  {cat:'historia',catL:'Historia',diff:'medio',emoji:'🚢',q:'¿Quién fue el primero en dar la vuelta al mundo?',opts:['Colón','Vasco da Gama','Magallanes','Vespucio'],ans:2},
-  {cat:'historia',catL:'Historia',diff:'medio',emoji:'🔭',q:'¿Quién propuso que la Tierra gira alrededor del Sol?',opts:['Galileo','Copérnico','Newton','Kepler'],ans:1},
-  {cat:'historia',catL:'Historia',diff:'medio',emoji:'🗿',q:'¿Qué civilización construyó las estatuas de Isla de Pascua?',opts:['Mayas','Polinesios','Vikingos','Aztecas'],ans:1},
-  // DIFÍCIL - HISTORIA
-  {cat:'historia',catL:'Historia',diff:'dificil',emoji:'⚔️',q:'¿En qué año cayó el Imperio Romano de Occidente?',opts:['376 d.C.','476 d.C.','576 d.C.','676 d.C.'],ans:1},
-  {cat:'historia',catL:'Historia',diff:'dificil',emoji:'🏹',q:'¿Quién conquistó el Imperio Azteca?',opts:['Francisco Pizarro','Hernán Cortés','Vasco Núñez','Pedro de Alvarado'],ans:1},
-
-  // FÁCIL - BANDERAS
-  {cat:'banderas',catL:'Banderas',diff:'facil',emoji:'🟦',q:'¿Qué país tiene bandera azul y blanca con un sol?',opts:['Argentina','Uruguay','Chile','Grecia'],ans:0},
-  {cat:'banderas',catL:'Banderas',diff:'facil',emoji:'🍁',q:'¿Qué país tiene una hoja de arce en su bandera?',opts:['Australia','Canadá','Nueva Zelanda','Irlanda'],ans:1},
-  {cat:'banderas',catL:'Banderas',diff:'facil',emoji:'🦅',q:'¿Qué animal tiene la bandera de México?',opts:['Cóndor','Quetzal','Águila','Jaguar'],ans:2},
-  {cat:'banderas',catL:'Banderas',diff:'facil',emoji:'🔴',q:'¿Qué país tiene un círculo rojo sobre fondo blanco?',opts:['China','Japón','Corea del Sur','Vietnam'],ans:1},
-  // MEDIO - BANDERAS
-  {cat:'banderas',catL:'Banderas',diff:'medio',emoji:'⭐',q:'¿Cuántas estrellas tiene la bandera de EE.UU.?',opts:['48','50','52','54'],ans:1},
-  {cat:'banderas',catL:'Banderas',diff:'medio',emoji:'🌙',q:'¿Qué símbolo tienen muchas banderas islámicas?',opts:['Estrella sola','Luna creciente','Un sol','Una cruz'],ans:1},
-  {cat:'banderas',catL:'Banderas',diff:'medio',emoji:'🌈',q:'¿Cuántos colores tiene la bandera de Colombia?',opts:['2','3','4','5'],ans:1},
-  {cat:'banderas',catL:'Banderas',diff:'dificil',emoji:'🐉',q:'¿Qué país tiene un dragón en su bandera?',opts:['China','Vietnam','Bután','Tailandia'],ans:2},
-
-  // FÁCIL - ANIMALES DEL MUNDO
-  {cat:'animales',catL:'Animales',diff:'facil',emoji:'🦘',q:'¿En qué país viven los canguros?',opts:['África','Australia','India','Brasil'],ans:1},
-  {cat:'animales',catL:'Animales',diff:'facil',emoji:'🐼',q:'¿En qué país viven los pandas gigantes?',opts:['Japón','China','Tailandia','Corea'],ans:1},
-  {cat:'animales',catL:'Animales',diff:'facil',emoji:'🦁',q:'¿En qué continente viven los leones salvajes?',opts:['Asia','América','África','Europa'],ans:2},
-  {cat:'animales',catL:'Animales',diff:'facil',emoji:'🐧',q:'¿En qué continente viven los pingüinos?',opts:['Ártico','Antártida','Australia','Asia'],ans:1},
-  {cat:'animales',catL:'Animales',diff:'facil',emoji:'🦒',q:'¿Cuál es el animal más alto del mundo?',opts:['Elefante','Camello','Jirafa','Rinoceronte'],ans:2},
-  {cat:'animales',catL:'Animales',diff:'medio',emoji:'🦋',q:'¿Qué animal hace la migración más larga del mundo?',opts:['Ballena azul','Mariposa monarca','Golondrina ártica','Tortuga marina'],ans:2},
-  {cat:'animales',catL:'Animales',diff:'medio',emoji:'🐊',q:'¿En qué río de América del Sur viven los caimanes?',opts:['Orinoco','Amazonas','Paraná','Magdalena'],ans:1},
-  {cat:'animales',catL:'Animales',diff:'medio',emoji:'🦅',q:'¿Cuál es el ave más grande del mundo?',opts:['Cóndor','Águila','Avestruz','Albatros'],ans:2},
-  {cat:'animales',catL:'Animales',diff:'dificil',emoji:'🐋',q:'¿Cuál es el animal más grande que ha existido?',opts:['Dinosaurio T-Rex','Ballena azul','Elefante africano','Tiburón blanco'],ans:1},
+// ═══════════════════════════════════════
+//  PREGUNTAS SANTIAGO
+// ═══════════════════════════════════════
+const S_QUESTIONS = [
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇫🇷',q:'¿Cuál es la capital de Francia?',opts:['París','Lyon','Marsella','Niza'],ans:0},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇧🇷',q:'¿Cuál es la capital de Brasil?',opts:['São Paulo','Río de Janeiro','Brasilia','Salvador'],ans:2},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇨🇴',q:'¿Cuál es la capital de Colombia?',opts:['Medellín','Bogotá','Cali','Cartagena'],ans:1},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇯🇵',q:'¿Cuál es la capital de Japón?',opts:['Osaka','Kioto','Tokio','Hiroshima'],ans:2},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇲🇽',q:'¿Cuál es la capital de México?',opts:['Guadalajara','Ciudad de México','Monterrey','Puebla'],ans:1},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇨🇦',q:'¿Cuál es la capital de Canadá?',opts:['Toronto','Vancouver','Montreal','Ottawa'],ans:3},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇮🇹',q:'¿Cuál es la capital de Italia?',opts:['Milán','Venecia','Roma','Nápoles'],ans:2},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇪🇸',q:'¿Cuál es la capital de España?',opts:['Barcelona','Sevilla','Valencia','Madrid'],ans:3},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇦🇷',q:'¿Cuál es la capital de Argentina?',opts:['Córdoba','Rosario','Buenos Aires','Mendoza'],ans:2},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇺🇸',q:'¿Cuál es la capital de EE.UU.?',opts:['Nueva York','Los Ángeles','Washington D.C.','Chicago'],ans:2},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇨🇳',q:'¿Cuál es la capital de China?',opts:['Shanghái','Hong Kong','Pekín','Guangzhou'],ans:2},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇵🇪',q:'¿Cuál es la capital de Perú?',opts:['Arequipa','Cusco','Lima','Trujillo'],ans:2},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇩🇪',q:'¿Cuál es la capital de Alemania?',opts:['Múnich','Hamburgo','Berlín','Frankfurt'],ans:2},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'facil',emoji:'🇻🇪',q:'¿Cuál es la capital de Venezuela?',opts:['Maracaibo','Valencia','Caracas','Barquisimeto'],ans:2},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'medio',emoji:'🇪🇬',q:'¿Cuál es la capital de Egipto?',opts:['Alejandría','El Cairo','Luxor','Asuán'],ans:1},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'medio',emoji:'🇦🇺',q:'¿Cuál es la capital de Australia?',opts:['Sídney','Melbourne','Canberra','Brisbane'],ans:2},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'medio',emoji:'🇷🇺',q:'¿Cuál es la capital de Rusia?',opts:['San Petersburgo','Moscú','Vladivostok','Novosibirsk'],ans:1},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'medio',emoji:'🇬🇷',q:'¿Cuál es la capital de Grecia?',opts:['Tesalónica','Creta','Atenas','Esparta'],ans:2},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'dificil',emoji:'🇰🇿',q:'¿Cuál es la capital de Kazajistán?',opts:['Almaty','Astana','Shymkent','Karaganda'],ans:1},
+{cat:'capitales',catL:'Capitales',badge:'badge-geo',diff:'dificil',emoji:'🇮🇸',q:'¿Cuál es la capital de Islandia?',opts:['Akureyri','Keflavík','Reikiavik','Selfoss'],ans:2},
+{cat:'paises',catL:'Países',badge:'badge-geo',diff:'facil',emoji:'🌍',q:'¿Cuál es el país más grande del mundo?',opts:['China','Canadá','Rusia','EE.UU.'],ans:2},
+{cat:'paises',catL:'Países',badge:'badge-geo',diff:'facil',emoji:'🌊',q:'¿Cuál es el océano más grande?',opts:['Atlántico','Pacífico','Índico','Ártico'],ans:1},
+{cat:'paises',catL:'Países',badge:'badge-geo',diff:'facil',emoji:'🌎',q:'¿Cuántos continentes hay en el mundo?',opts:['5','6','7','8'],ans:2},
+{cat:'paises',catL:'Países',badge:'badge-geo',diff:'facil',emoji:'🏝️',q:'¿Cuál es el país más pequeño del mundo?',opts:['Mónaco','San Marino','Vaticano','Liechtenstein'],ans:2},
+{cat:'paises',catL:'Países',badge:'badge-geo',diff:'medio',emoji:'🗺️',q:'¿Qué país tiene más población?',opts:['EE.UU.','India','China','Indonesia'],ans:1},
+{cat:'paises',catL:'Países',badge:'badge-geo',diff:'medio',emoji:'🌍',q:'¿Cuántos países hay en África?',opts:['44','54','64','74'],ans:1},
+{cat:'paises',catL:'Países',badge:'badge-geo',diff:'dificil',emoji:'📏',q:'¿Cuál es el país más largo del mundo?',opts:['Rusia','Brasil','Chile','Argentina'],ans:2},
+{cat:'banderas',catL:'Banderas',badge:'badge-geo',diff:'facil',emoji:'🟦',q:'¿Qué país tiene bandera azul y blanca con sol?',opts:['Argentina','Uruguay','Chile','Grecia'],ans:0},
+{cat:'banderas',catL:'Banderas',badge:'badge-geo',diff:'facil',emoji:'🍁',q:'¿Qué país tiene hoja de arce en su bandera?',opts:['Australia','Canadá','Nueva Zelanda','Irlanda'],ans:1},
+{cat:'banderas',catL:'Banderas',badge:'badge-geo',diff:'facil',emoji:'🦅',q:'¿Qué animal tiene la bandera de México?',opts:['Cóndor','Quetzal','Águila','Jaguar'],ans:2},
+{cat:'banderas',catL:'Banderas',badge:'badge-geo',diff:'facil',emoji:'🔴',q:'¿Qué país tiene círculo rojo sobre fondo blanco?',opts:['China','Japón','Corea','Vietnam'],ans:1},
+{cat:'banderas',catL:'Banderas',badge:'badge-geo',diff:'medio',emoji:'⭐',q:'¿Cuántas estrellas tiene la bandera de EE.UU.?',opts:['48','50','52','54'],ans:1},
+{cat:'banderas',catL:'Banderas',badge:'badge-geo',diff:'dificil',emoji:'🐉',q:'¿Qué país tiene un dragón en su bandera?',opts:['China','Vietnam','Bután','Tailandia'],ans:2},
+{cat:'historia',catL:'Historia',badge:'badge-hist',diff:'facil',emoji:'⚓',q:'¿En qué año llegó Colón a América?',opts:['1488','1492','1500','1510'],ans:1},
+{cat:'historia',catL:'Historia',badge:'badge-hist',diff:'facil',emoji:'🏺',q:'¿Dónde están las pirámides más famosas?',opts:['México','Grecia','Egipto','Perú'],ans:2},
+{cat:'historia',catL:'Historia',badge:'badge-hist',diff:'facil',emoji:'🌟',q:'¿Qué civilización construyó Machu Picchu?',opts:['Maya','Azteca','Inca','Olmeca'],ans:2},
+{cat:'historia',catL:'Historia',badge:'badge-hist',diff:'facil',emoji:'🏛️',q:'¿Dónde estaba el Imperio Azteca?',opts:['Perú','Colombia','México','Guatemala'],ans:2},
+{cat:'historia',catL:'Historia',badge:'badge-hist',diff:'facil',emoji:'🦕',q:'¿Hace cuánto vivieron los dinosaurios?',opts:['1 millón años','65 millones años','500 millones años','200 años'],ans:1},
+{cat:'historia',catL:'Historia',badge:'badge-hist',diff:'facil',emoji:'🧱',q:'¿En qué país está la Gran Muralla?',opts:['Japón','India','China','Corea'],ans:2},
+{cat:'historia',catL:'Historia',badge:'badge-hist',diff:'medio',emoji:'🧭',q:'¿De qué país era Cristóbal Colón?',opts:['España','Portugal','Italia','Francia'],ans:2},
+{cat:'historia',catL:'Historia',badge:'badge-hist',diff:'medio',emoji:'🚢',q:'¿Quién fue el primero en dar la vuelta al mundo?',opts:['Colón','Vasco da Gama','Magallanes','Vespucio'],ans:2},
+{cat:'historia',catL:'Historia',badge:'badge-hist',diff:'medio',emoji:'🔭',q:'¿Quién propuso que la Tierra gira alrededor del Sol?',opts:['Galileo','Copérnico','Newton','Kepler'],ans:1},
+{cat:'historia',catL:'Historia',badge:'badge-hist',diff:'dificil',emoji:'⚔️',q:'¿En qué año cayó el Imperio Romano de Occidente?',opts:['376','476','576','676'],ans:1},
+{cat:'historia',catL:'Historia',badge:'badge-hist',diff:'dificil',emoji:'🚀',q:'¿En qué año llegó el hombre a la Luna?',opts:['1965','1967','1969','1971'],ans:2},
+{cat:'animales',catL:'Animales',badge:'badge-ani',diff:'facil',emoji:'🦘',q:'¿En qué país viven los canguros?',opts:['África','Australia','India','Brasil'],ans:1},
+{cat:'animales',catL:'Animales',badge:'badge-ani',diff:'facil',emoji:'🐼',q:'¿En qué país viven los pandas?',opts:['Japón','China','Tailandia','Corea'],ans:1},
+{cat:'animales',catL:'Animales',badge:'badge-ani',diff:'facil',emoji:'🦁',q:'¿En qué continente viven los leones?',opts:['Asia','América','África','Europa'],ans:2},
+{cat:'animales',catL:'Animales',badge:'badge-ani',diff:'facil',emoji:'🐋',q:'¿Cuál es el animal más grande del mundo?',opts:['Elefante','Tiburón blanco','Ballena azul','Orca'],ans:2},
+{cat:'animales',catL:'Animales',badge:'badge-ani',diff:'facil',emoji:'🦒',q:'¿Cuál es el animal más alto del mundo?',opts:['Elefante','Camello','Jirafa','Rinoceronte'],ans:2},
+{cat:'animales',catL:'Animales',badge:'badge-ani',diff:'medio',emoji:'🐬',q:'¿Son los delfines mamíferos o peces?',opts:['Peces','Mamíferos','Reptiles','Anfibios'],ans:1},
+{cat:'animales',catL:'Animales',badge:'badge-ani',diff:'medio',emoji:'🦅',q:'¿Cuál es el ave más grande del mundo?',opts:['Cóndor','Águila','Avestruz','Albatros'],ans:2},
+{cat:'animales',catL:'Animales',badge:'badge-ani',diff:'dificil',emoji:'🐙',q:'¿Cuántos corazones tiene un pulpo?',opts:['1','2','3','4'],ans:2},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'facil',emoji:'➕',q:'¿Cuánto es 7 + 8?',opts:['13','14','15','16'],ans:2},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'facil',emoji:'✖️',q:'¿Cuánto es 3 × 4?',opts:['10','11','12','13'],ans:2},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'facil',emoji:'➖',q:'¿Cuánto es 15 - 6?',opts:['7','8','9','10'],ans:2},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'facil',emoji:'🔢',q:'¿Cuánto es 5 × 5?',opts:['20','25','30','35'],ans:1},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'facil',emoji:'🔣',q:'¿Cuántos lados tiene un triángulo?',opts:['2','3','4','5'],ans:1},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'facil',emoji:'🔣',q:'¿Cuántos lados tiene un hexágono?',opts:['5','6','7','8'],ans:1},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'facil',emoji:'✖️',q:'¿Cuánto es 6 × 7?',opts:['40','41','42','43'],ans:2},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'facil',emoji:'➗',q:'¿Cuánto es 20 ÷ 4?',opts:['4','5','6','7'],ans:1},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'medio',emoji:'✖️',q:'¿Cuánto es 8 × 9?',opts:['63','72','81','64'],ans:1},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'medio',emoji:'➕',q:'¿Cuánto es 47 + 35?',opts:['72','81','82','83'],ans:2},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'medio',emoji:'📐',q:'¿Cuántos grados tiene un triángulo?',opts:['90°','180°','270°','360°'],ans:1},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'dificil',emoji:'✖️',q:'¿Cuánto es 12 × 12?',opts:['132','142','144','148'],ans:2},
+{cat:'mates',catL:'Matemáticas',badge:'badge-mat',diff:'dificil',emoji:'📐',q:'¿Cuántos grados tiene un círculo?',opts:['90°','180°','270°','360°'],ans:3},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'facil',emoji:'🐱',q:'¿Cómo se dice "gato" en inglés?',opts:['Dog','Cat','Bird','Fish'],ans:1},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'facil',emoji:'🐶',q:'¿Cómo se dice "perro" en inglés?',opts:['Cat','Cow','Dog','Duck'],ans:2},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'facil',emoji:'🎨',q:'¿Cómo se dice "rojo" en inglés?',opts:['Blue','Green','Red','Yellow'],ans:2},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'facil',emoji:'🏠',q:'¿Cómo se dice "casa" en inglés?',opts:['Car','House','Tree','School'],ans:1},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'facil',emoji:'📚',q:'¿Cómo se dice "libro" en inglés?',opts:['Pen','Desk','Book','Chair'],ans:2},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'facil',emoji:'☀️',q:'¿Cómo se dice "sol" en inglés?',opts:['Moon','Star','Cloud','Sun'],ans:3},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'facil',emoji:'🍎',q:'¿Cómo se dice "manzana" en inglés?',opts:['Orange','Apple','Banana','Grape'],ans:1},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'medio',emoji:'❓',q:'¿Qué significa "beautiful"?',opts:['Fuerte','Inteligente','Hermoso/a','Rápido/a'],ans:2},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'medio',emoji:'❓',q:'¿Qué significa "happy"?',opts:['Triste','Enojado','Feliz','Cansado'],ans:2},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'medio',emoji:'❓',q:'¿Qué significa "run"?',opts:['Saltar','Caminar','Correr','Nadar'],ans:2},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'dificil',emoji:'❓',q:'¿Qué significa "knowledge"?',opts:['Conocimiento','Valentía','Amabilidad','Riqueza'],ans:0},
+{cat:'ingles',catL:'Inglés',badge:'badge-ing',diff:'dificil',emoji:'❓',q:'¿Qué significa "ancient"?',opts:['Moderno','Antiguo','Extraño','Enorme'],ans:1},
+{cat:'ciencias',catL:'Ciencias',badge:'badge-cien',diff:'facil',emoji:'🌍',q:'¿Cuántos planetas tiene el Sistema Solar?',opts:['7','8','9','10'],ans:1},
+{cat:'ciencias',catL:'Ciencias',badge:'badge-cien',diff:'facil',emoji:'☀️',q:'¿Qué planeta está más cerca del Sol?',opts:['Venus','Tierra','Mercurio','Marte'],ans:2},
+{cat:'ciencias',catL:'Ciencias',badge:'badge-cien',diff:'facil',emoji:'💧',q:'¿En qué se convierte el agua cuando se calienta?',opts:['Hielo','Vapor','Nube','Lluvia'],ans:1},
+{cat:'ciencias',catL:'Ciencias',badge:'badge-cien',diff:'facil',emoji:'🌈',q:'¿Cuántos colores tiene el arcoíris?',opts:['5','6','7','8'],ans:2},
+{cat:'ciencias',catL:'Ciencias',badge:'badge-cien',diff:'facil',emoji:'🫀',q:'¿Qué órgano bombea la sangre?',opts:['Pulmón','Hígado','Corazón','Cerebro'],ans:2},
+{cat:'ciencias',catL:'Ciencias',badge:'badge-cien',diff:'medio',emoji:'🪐',q:'¿Cuál es el planeta más grande del Sistema Solar?',opts:['Saturno','Neptuno','Júpiter','Urano'],ans:2},
+{cat:'ciencias',catL:'Ciencias',badge:'badge-cien',diff:'medio',emoji:'🧪',q:'¿Cuál es la fórmula química del agua?',opts:['CO2','H2O','O2','NaCl'],ans:1},
+{cat:'ciencias',catL:'Ciencias',badge:'badge-cien',diff:'dificil',emoji:'💡',q:'¿Quién inventó la bombilla eléctrica?',opts:['Tesla','Einstein','Edison','Newton'],ans:2},
+{cat:'ciencias',catL:'Ciencias',badge:'badge-cien',diff:'dificil',emoji:'🍎',q:'¿Quién descubrió la gravedad?',opts:['Galileo','Copérnico','Einstein','Newton'],ans:3},
 ];
 
-const MAP_QUESTIONS = [
-  {emoji:'🇫🇷',q:'¿Cuál es Francia?',answer:'Francia',options:['Francia','Alemania','Italia','España','Portugal','Bélgica','Holanda','Austria']},
-  {emoji:'🇧🇷',q:'¿Cuál es Brasil?',answer:'Brasil',options:['Brasil','Argentina','Colombia','Venezuela','Perú','Chile','Bolivia','Ecuador']},
-  {emoji:'🇯🇵',q:'¿Cuál es Japón?',answer:'Japón',options:['Japón','China','Corea del Sur','Vietnam','Tailandia','Indonesia','India','Nepal']},
-  {emoji:'🇨🇦',q:'¿Cuál es Canadá?',answer:'Canadá',options:['Canadá','EE.UU.','México','Cuba','Brasil','Argentina','Chile','Colombia']},
-  {emoji:'🇪🇬',q:'¿Cuál es Egipto?',answer:'Egipto',options:['Egipto','Marruecos','Nigeria','Sudáfrica','Etiopía','Kenya','Ghana','Argelia']},
-  {emoji:'🇦🇺',q:'¿Cuál es Australia?',answer:'Australia',options:['Australia','Nueva Zelanda','Indonesia','Filipinas','Papua','Fiji','Samoa','Tonga']},
-  {emoji:'🇷🇺',q:'¿Cuál es Rusia?',answer:'Rusia',options:['Rusia','China','Mongolia','Kazajistán','Ucrania','Polonia','Finlandia','Noruega']},
-  {emoji:'🇮🇳',q:'¿Cuál es India?',answer:'India',options:['India','Pakistán','Bangladesh','Sri Lanka','Nepal','Bután','Myanmar','Afganistán']},
+// ═══════════════════════════════════════
+//  PREGUNTAS LUCA — solo emojis, sin leer
+// ═══════════════════════════════════════
+const L_QUESTIONS = [
+// ANIMALES
+{cat:'animales',q:'¿Cuál es el león?',correct:{e:'🦁',l:'León'},wrong:[{e:'🐘',l:'Elefante'},{e:'🐧',l:'Pingüino'},{e:'🦒',l:'Jirafa'}]},
+{cat:'animales',q:'¿Cuál es el perro?',correct:{e:'🐶',l:'Perro'},wrong:[{e:'🐱',l:'Gato'},{e:'🐰',l:'Conejo'},{e:'🐟',l:'Pez'}]},
+{cat:'animales',q:'¿Cuál es el gato?',correct:{e:'🐱',l:'Gato'},wrong:[{e:'🐶',l:'Perro'},{e:'🐭',l:'Ratón'},{e:'🐸',l:'Rana'}]},
+{cat:'animales',q:'¿Cuál es el elefante?',correct:{e:'🐘',l:'Elefante'},wrong:[{e:'🦛',l:'Hipopótamo'},{e:'🦏',l:'Rinoceronte'},{e:'🐊',l:'Cocodrilo'}]},
+{cat:'animales',q:'¿Cuál es el pato?',correct:{e:'🦆',l:'Pato'},wrong:[{e:'🐦',l:'Pájaro'},{e:'🦅',l:'Águila'},{e:'🦜',l:'Loro'}]},
+{cat:'animales',q:'¿Cuál es la vaca?',correct:{e:'🐄',l:'Vaca'},wrong:[{e:'🐖',l:'Cerdo'},{e:'🐑',l:'Oveja'},{e:'🐎',l:'Caballo'}]},
+{cat:'animales',q:'¿Cuál es el caballo?',correct:{e:'🐎',l:'Caballo'},wrong:[{e:'🦌',l:'Ciervo'},{e:'🐄',l:'Vaca'},{e:'🐑',l:'Oveja'}]},
+{cat:'animales',q:'¿Cuál es el pingüino?',correct:{e:'🐧',l:'Pingüino'},wrong:[{e:'🦆',l:'Pato'},{e:'🦅',l:'Águila'},{e:'🦜',l:'Loro'}]},
+{cat:'animales',q:'¿Cuál es la serpiente?',correct:{e:'🐍',l:'Serpiente'},wrong:[{e:'🦎',l:'Lagartija'},{e:'🐊',l:'Cocodrilo'},{e:'🐢',l:'Tortuga'}]},
+{cat:'animales',q:'¿Cuál es la mariposa?',correct:{e:'🦋',l:'Mariposa'},wrong:[{e:'🐝',l:'Abeja'},{e:'🐞',l:'Mariquita'},{e:'🦟',l:'Mosquito'}]},
+{cat:'animales',q:'¿Cuál es el pez?',correct:{e:'🐟',l:'Pez'},wrong:[{e:'🐬',l:'Delfín'},{e:'🦈',l:'Tiburón'},{e:'🐙',l:'Pulpo'}]},
+{cat:'animales',q:'¿Cuál es el conejo?',correct:{e:'🐰',l:'Conejo'},wrong:[{e:'🐭',l:'Ratón'},{e:'🐹',l:'Hamster'},{e:'🦔',l:'Erizo'}]},
+// COLORES
+{cat:'colores',q:'¿Cuál es el color ROJO?',correct:{e:'🔴',l:'Rojo'},wrong:[{e:'🔵',l:'Azul'},{e:'🟡',l:'Amarillo'},{e:'🟢',l:'Verde'}]},
+{cat:'colores',q:'¿Cuál es el color AZUL?',correct:{e:'🔵',l:'Azul'},wrong:[{e:'🔴',l:'Rojo'},{e:'🟣',l:'Morado'},{e:'🟢',l:'Verde'}]},
+{cat:'colores',q:'¿Cuál es el color AMARILLO?',correct:{e:'🟡',l:'Amarillo'},wrong:[{e:'🟠',l:'Naranja'},{e:'🟢',l:'Verde'},{e:'🔴',l:'Rojo'}]},
+{cat:'colores',q:'¿Cuál es el color VERDE?',correct:{e:'🟢',l:'Verde'},wrong:[{e:'🔵',l:'Azul'},{e:'🟡',l:'Amarillo'},{e:'🟤',l:'Café'}]},
+{cat:'colores',q:'¿Cuál es el color NARANJA?',correct:{e:'🟠',l:'Naranja'},wrong:[{e:'🔴',l:'Rojo'},{e:'🟡',l:'Amarillo'},{e:'🟤',l:'Café'}]},
+{cat:'colores',q:'¿Cuál es el color MORADO?',correct:{e:'🟣',l:'Morado'},wrong:[{e:'🔵',l:'Azul'},{e:'🔴',l:'Rojo'},{e:'⬛',l:'Negro'}]},
+{cat:'colores',q:'¿Cuál es el ARCOÍRIS?',correct:{e:'🌈',l:'Arcoíris'},wrong:[{e:'☀️',l:'Sol'},{e:'⛅',l:'Nube'},{e:'❄️',l:'Nieve'}]},
+// NÚMEROS
+{cat:'numeros',q:'¿Cuántos hay? 🍎🍎',correct:{e:'2️⃣',l:'Dos'},wrong:[{e:'1️⃣',l:'Uno'},{e:'3️⃣',l:'Tres'},{e:'4️⃣',l:'Cuatro'}]},
+{cat:'numeros',q:'¿Cuántos hay? 🐱🐱🐱',correct:{e:'3️⃣',l:'Tres'},wrong:[{e:'2️⃣',l:'Dos'},{e:'4️⃣',l:'Cuatro'},{e:'5️⃣',l:'Cinco'}]},
+{cat:'numeros',q:'¿Cuántos hay? ⭐',correct:{e:'1️⃣',l:'Uno'},wrong:[{e:'2️⃣',l:'Dos'},{e:'3️⃣',l:'Tres'},{e:'0️⃣',l:'Cero'}]},
+{cat:'numeros',q:'¿Cuántos hay? 🌟🌟🌟🌟',correct:{e:'4️⃣',l:'Cuatro'},wrong:[{e:'3️⃣',l:'Tres'},{e:'5️⃣',l:'Cinco'},{e:'2️⃣',l:'Dos'}]},
+{cat:'numeros',q:'¿Cuántos hay? 🐶🐶🐶🐶🐶',correct:{e:'5️⃣',l:'Cinco'},wrong:[{e:'4️⃣',l:'Cuatro'},{e:'6️⃣',l:'Seis'},{e:'3️⃣',l:'Tres'}]},
+{cat:'numeros',q:'¿Cuál es el número 3?',correct:{e:'3️⃣',l:'Tres'},wrong:[{e:'5️⃣',l:'Cinco'},{e:'8️⃣',l:'Ocho'},{e:'1️⃣',l:'Uno'}]},
+{cat:'numeros',q:'¿Cuál es el número 5?',correct:{e:'5️⃣',l:'Cinco'},wrong:[{e:'3️⃣',l:'Tres'},{e:'6️⃣',l:'Seis'},{e:'2️⃣',l:'Dos'}]},
+{cat:'numeros',q:'¿Cuál es el número más grande?',correct:{e:'🔟',l:'Diez'},wrong:[{e:'5️⃣',l:'Cinco'},{e:'3️⃣',l:'Tres'},{e:'7️⃣',l:'Siete'}]},
+// FRUTAS
+{cat:'frutas',q:'¿Cuál es la manzana?',correct:{e:'🍎',l:'Manzana'},wrong:[{e:'🍊',l:'Naranja'},{e:'🍋',l:'Limón'},{e:'🍇',l:'Uvas'}]},
+{cat:'frutas',q:'¿Cuál es el plátano?',correct:{e:'🍌',l:'Plátano'},wrong:[{e:'🍎',l:'Manzana'},{e:'🍓',l:'Fresa'},{e:'🍑',l:'Melocotón'}]},
+{cat:'frutas',q:'¿Cuál es la fresa?',correct:{e:'🍓',l:'Fresa'},wrong:[{e:'🍒',l:'Cerezas'},{e:'🍎',l:'Manzana'},{e:'🍇',l:'Uvas'}]},
+{cat:'frutas',q:'¿Cuál es la naranja?',correct:{e:'🍊',l:'Naranja'},wrong:[{e:'🍋',l:'Limón'},{e:'🍎',l:'Manzana'},{e:'🫐',l:'Arándanos'}]},
+{cat:'frutas',q:'¿Cuál es la sandía?',correct:{e:'🍉',l:'Sandía'},wrong:[{e:'🍈',l:'Melón'},{e:'🍎',l:'Manzana'},{e:'🍊',l:'Naranja'}]},
+{cat:'frutas',q:'¿Cuál es la piña?',correct:{e:'🍍',l:'Piña'},wrong:[{e:'🥝',l:'Kiwi'},{e:'🍌',l:'Plátano'},{e:'🍊',l:'Naranja'}]},
+{cat:'frutas',q:'¿Cuál es el limón?',correct:{e:'🍋',l:'Limón'},wrong:[{e:'🍊',l:'Naranja'},{e:'🍏',l:'Manzana verde'},{e:'🍇',l:'Uvas'}]},
+{cat:'frutas',q:'¿Cuál es el mango?',correct:{e:'🥭',l:'Mango'},wrong:[{e:'🍑',l:'Melocotón'},{e:'🍊',l:'Naranja'},{e:'🍌',l:'Plátano'}]},
+// FORMAS
+{cat:'formas',q:'¿Cuál es el círculo?',correct:{e:'⭕',l:'Círculo'},wrong:[{e:'🔷',l:'Rombo'},{e:'🔺',l:'Triángulo'},{e:'🔲',l:'Cuadrado'}]},
+{cat:'formas',q:'¿Cuál es el triángulo?',correct:{e:'🔺',l:'Triángulo'},wrong:[{e:'⭕',l:'Círculo'},{e:'🔲',l:'Cuadrado'},{e:'⭐',l:'Estrella'}]},
+{cat:'formas',q:'¿Cuál es la estrella?',correct:{e:'⭐',l:'Estrella'},wrong:[{e:'🔺',l:'Triángulo'},{e:'⭕',l:'Círculo'},{e:'💎',l:'Diamante'}]},
+{cat:'formas',q:'¿Cuál es el corazón?',correct:{e:'❤️',l:'Corazón'},wrong:[{e:'⭐',l:'Estrella'},{e:'⭕',l:'Círculo'},{e:'🔺',l:'Triángulo'}]},
+{cat:'formas',q:'¿Cuál es el diamante?',correct:{e:'💎',l:'Diamante'},wrong:[{e:'⭐',l:'Estrella'},{e:'🔷',l:'Rombo'},{e:'❤️',l:'Corazón'}]},
+// CUERPO
+{cat:'cuerpo',q:'¿Cuál es el ojo?',correct:{e:'👁️',l:'Ojo'},wrong:[{e:'👂',l:'Oreja'},{e:'👃',l:'Nariz'},{e:'👄',l:'Boca'}]},
+{cat:'cuerpo',q:'¿Cuál es la mano?',correct:{e:'🤚',l:'Mano'},wrong:[{e:'🦶',l:'Pie'},{e:'💪',l:'Brazo'},{e:'👂',l:'Oreja'}]},
+{cat:'cuerpo',q:'¿Cuál es el pie?',correct:{e:'🦶',l:'Pie'},wrong:[{e:'🤚',l:'Mano'},{e:'💪',l:'Brazo'},{e:'👁️',l:'Ojo'}]},
+{cat:'cuerpo',q:'¿Cuál es la nariz?',correct:{e:'👃',l:'Nariz'},wrong:[{e:'👂',l:'Oreja'},{e:'👄',l:'Boca'},{e:'👁️',l:'Ojo'}]},
+{cat:'cuerpo',q:'¿Cuál es la oreja?',correct:{e:'👂',l:'Oreja'},wrong:[{e:'👃',l:'Nariz'},{e:'👁️',l:'Ojo'},{e:'👄',l:'Boca'}]},
+// VEHÍCULOS
+{cat:'vehiculos',q:'¿Cuál es el carro?',correct:{e:'🚗',l:'Carro'},wrong:[{e:'🚕',l:'Taxi'},{e:'🚌',l:'Bus'},{e:'🚚',l:'Camión'}]},
+{cat:'vehiculos',q:'¿Cuál es el avión?',correct:{e:'✈️',l:'Avión'},wrong:[{e:'🚀',l:'Cohete'},{e:'🚁',l:'Helicóptero'},{e:'⛵',l:'Velero'}]},
+{cat:'vehiculos',q:'¿Cuál es el barco?',correct:{e:'🚢',l:'Barco'},wrong:[{e:'⛵',l:'Velero'},{e:'🛶',l:'Canoa'},{e:'🚤',l:'Lancha'}]},
+{cat:'vehiculos',q:'¿Cuál es la bicicleta?',correct:{e:'🚲',l:'Bicicleta'},wrong:[{e:'🛵',l:'Moto'},{e:'🚗',l:'Carro'},{e:'🛴',l:'Patineta'}]},
+{cat:'vehiculos',q:'¿Cuál es el tren?',correct:{e:'🚂',l:'Tren'},wrong:[{e:'🚌',l:'Bus'},{e:'🚗',l:'Carro'},{e:'🚁',l:'Helicóptero'}]},
+{cat:'vehiculos',q:'¿Cuál es el cohete?',correct:{e:'🚀',l:'Cohete'},wrong:[{e:'✈️',l:'Avión'},{e:'🚁',l:'Helicóptero'},{e:'🛸',l:'OVNI'}]},
 ];
 
-const FLAGS = {
-  'Francia':'🇫🇷','Alemania':'🇩🇪','Italia':'🇮🇹','España':'🇪🇸','Portugal':'🇵🇹','Bélgica':'🇧🇪','Holanda':'🇳🇱','Austria':'🇦🇹',
-  'Brasil':'🇧🇷','Argentina':'🇦🇷','Colombia':'🇨🇴','Venezuela':'🇻🇪','Perú':'🇵🇪','Chile':'🇨🇱','Bolivia':'🇧🇴','Ecuador':'🇪🇨',
-  'Japón':'🇯🇵','China':'🇨🇳','Corea del Sur':'🇰🇷','Vietnam':'🇻🇳','Tailandia':'🇹🇭','Indonesia':'🇮🇩','India':'🇮🇳','Nepal':'🇳🇵',
-  'Canadá':'🇨🇦','EE.UU.':'🇺🇸','México':'🇲🇽','Cuba':'🇨🇺',
-  'Egipto':'🇪🇬','Marruecos':'🇲🇦','Nigeria':'🇳🇬','Sudáfrica':'🇿🇦','Etiopía':'🇪🇹','Kenya':'🇰🇪','Ghana':'🇬🇭','Argelia':'🇩🇿',
-  'Australia':'🇦🇺','Nueva Zelanda':'🇳🇿','Filipinas':'🇵🇭','Papua':'🇵🇬','Fiji':'🇫🇯','Samoa':'🇼🇸','Tonga':'🇹🇴',
-  'Rusia':'🇷🇺','Mongolia':'🇲🇳','Kazajistán':'🇰🇿','Ucrania':'🇺🇦','Polonia':'🇵🇱','Finlandia':'🇫🇮','Noruega':'🇳🇴',
-  'Pakistán':'🇵🇰','Bangladesh':'🇧🇩','Sri Lanka':'🇱🇰','Bután':'🇧🇹','Myanmar':'🇲🇲','Afganistán':'🇦🇫',
-};
+// ═══════ STATE ═══════
+let sCat='all',sDiff='facil',sQuestions=[],sQ=0,sScore=0,sStreak=0,sAnswered=false,sTimer=null,sTimeLeft=20;
+let lCat='todo',lQuestions=[],lQ=0,lStars=0,lAnswered=false;
 
-// STATE
-let currentPlayer = 'santiago';
-let selectedCat = 'all';
-let selectedDiff = 'facil';
-let gameScores = {santiago:0, luca:0};
-let streaks = {santiago:0, luca:0};
-let questions = [];
-let currentQ = 0;
-let answered = false;
-let timerInterval = null;
-let timeLeft = 15;
-let mapCorrect = 0;
-let mapTotal = 0;
-let mapQIdx = 0;
+function getRecords(){try{return JSON.parse(localStorage.getItem('juegoRecords')||'{}')}catch(e){return{}}}
+function saveRecord(k,v){const r=getRecords();const isNew=!r[k]||v>r[k];if(isNew){r[k]=v;localStorage.setItem('juegoRecords',JSON.stringify(r));}return isNew;}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 
-function getRecords() {
-  try { return JSON.parse(localStorage.getItem('geoRecords')||'{}'); } catch(e) { return {}; }
-}
-function saveRecord(player, pts) {
-  const r = getRecords();
-  if (!r[player] || pts > r[player]) { r[player] = pts; localStorage.setItem('geoRecords', JSON.stringify(r)); return true; }
-  return false;
-}
-
-function updateStartRecords() {
-  const r = getRecords();
-  document.getElementById('pscore-santiago').textContent = 'Record: ' + (r.santiago||0) + ' pts';
-  document.getElementById('pscore-luca').textContent = 'Record: ' + (r.luca||0) + ' pts';
-}
-
-function selectPlayer(p) {
-  currentPlayer = p;
-  document.getElementById('card-s').classList.toggle('selected', p==='santiago');
-  document.getElementById('card-l').classList.toggle('selected', p==='luca');
-}
-
-function toggleCat(cat, el) {
-  selectedCat = cat;
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-}
-
-function setDiff(d, el) {
-  selectedDiff = d;
-  document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-}
-
-function shuffle(arr) {
-  let a=[...arr];
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
-  return a;
-}
-
-function getTimeLimit() { return selectedDiff==='facil'?20:selectedDiff==='medio'?15:10; }
-function getPoints() { return selectedDiff==='facil'?10:selectedDiff==='medio'?15:20; }
-
-function startGame() {
-  let pool = QUESTIONS.filter(q => (selectedCat==='all'||q.cat===selectedCat) && (q.diff===selectedDiff));
-  if(pool.length<5) pool = QUESTIONS.filter(q => selectedCat==='all'||q.cat===selectedCat);
-  questions = shuffle(pool).slice(0,12);
-  currentQ = 0;
-  gameScores = {santiago:0, luca:0};
-  streaks = {santiago:0, luca:0};
-  answered = false;
-  document.getElementById('screen-start').style.display='none';
-  document.getElementById('screen-end').style.display='none';
-  document.getElementById('screen-map').style.display='none';
-  document.getElementById('screen-game').style.display='block';
-  updateScoreBoxes();
-  loadQ();
-}
-
-function updateScoreBoxes() {
-  document.getElementById('gs-santiago').textContent = gameScores.santiago;
-  document.getElementById('gs-luca').textContent = gameScores.luca;
-  document.getElementById('sbox-santiago').classList.toggle('active-player', currentPlayer==='santiago');
-  document.getElementById('sbox-luca').classList.toggle('active-player', currentPlayer==='luca');
-  document.getElementById('cur-avatar').textContent = currentPlayer==='santiago'?'🧒':'👦';
-  document.getElementById('cur-name').textContent = currentPlayer==='santiago'?'Santiago':'Luca';
-}
-
-function startTimer() {
-  clearInterval(timerInterval);
-  timeLeft = getTimeLimit();
-  updateTimerUI();
-  timerInterval = setInterval(()=>{
-    timeLeft--;
-    updateTimerUI();
-    if(timeLeft<=0){ clearInterval(timerInterval); timeOut(); }
-  },1000);
-}
-
-function updateTimerUI() {
-  document.getElementById('timer-num').textContent = timeLeft;
-  const total = getTimeLimit();
-  const offset = 113 * (1 - timeLeft/total);
-  const circ = document.getElementById('timer-circle');
-  circ.style.strokeDashoffset = offset;
-  circ.style.stroke = timeLeft<=5?'#dc3545':timeLeft<=8?'#f0c040':'#4a9eda';
-}
-
-function timeOut() {
-  if(answered) return;
-  answered = true;
-  streaks[currentPlayer] = 0;
-  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
-  const q = questions[currentQ];
-  document.querySelectorAll('.opt')[q.ans].classList.add('correct');
-  const fb = document.getElementById('feedback');
-  fb.textContent = '⏰ ¡Se acabó el tiempo! Era: ' + q.opts[q.ans];
-  fb.className = 'feedback show timeout';
-  document.getElementById('streak-banner').textContent = '';
-  document.getElementById('next-btn').classList.add('show');
-}
-
-function loadQ() {
-  if(currentQ>=questions.length){showEnd();return;}
-  const q = questions[currentQ];
-  answered = false;
-  document.getElementById('prog').style.width=(currentQ/questions.length*100)+'%';
-  document.getElementById('q-emoji').textContent = q.emoji;
-  document.getElementById('q-cat-badge').textContent = q.catL;
-  const db = document.getElementById('q-diff-badge');
-  db.textContent = q.diff==='facil'?'😊 Fácil':q.diff==='medio'?'🤔 Medio':'🔥 Difícil';
-  db.className = 'diff-badge '+q.diff;
-  document.getElementById('q-text').textContent = q.q;
-  document.getElementById('feedback').className='feedback';
-  document.getElementById('next-btn').classList.remove('show');
-  const s = streaks[currentPlayer];
-  document.getElementById('streak-banner').textContent = s>=3?'🔥 ¡Racha de '+s+'! ¡Increíble!':s>=2?'⚡ ¡Racha de '+s+'!':'';
-  const c = document.getElementById('opts');
-  c.innerHTML='';
-  q.opts.forEach((opt,i)=>{
-    const btn=document.createElement('button');
-    btn.className='opt';btn.textContent=opt;
-    btn.onclick=()=>answer(i,q.ans,q.opts[q.ans]);
-    c.appendChild(btn);
-  });
-  startTimer();
-}
-
-function answer(chosen, correct, correctText) {
-  if(answered) return;
-  answered = true;
-  clearInterval(timerInterval);
-  const btns = document.querySelectorAll('.opt');
-  btns.forEach(b=>b.disabled=true);
-  btns[correct].classList.add('correct');
-  const fb = document.getElementById('feedback');
-  const pts = getPoints();
-  const bonus = Math.floor(timeLeft/getTimeLimit()*pts*0.5);
-  if(chosen===correct){
-    const earned = pts+bonus;
-    gameScores[currentPlayer]+=earned;
-    streaks[currentPlayer]++;
-    document.getElementById('gs-'+currentPlayer).textContent=gameScores[currentPlayer];
-    fb.textContent='¡Correcto! +'+earned+' puntos'+(bonus>0?' (bonus velocidad +'+bonus+')':'');
-    fb.className='feedback show ok';
-  } else {
-    btns[chosen].classList.add('wrong');
-    streaks[currentPlayer]=0;
-    fb.textContent='¡Casi! La correcta era: '+correctText;
-    fb.className='feedback show nope';
-  }
-  // alternar jugador
-  currentPlayer = currentPlayer==='santiago'?'luca':'santiago';
-  updateScoreBoxes();
-  document.getElementById('next-btn').classList.add('show');
-}
-
-function nextQ() { currentQ++; loadQ(); }
-
-function showEnd() {
-  clearInterval(timerInterval);
-  document.getElementById('screen-game').style.display='none';
-  document.getElementById('screen-end').style.display='block';
-  const s=gameScores.santiago, l=gameScores.luca;
-  document.getElementById('end-pts-s').textContent=s+' pts';
-  document.getElementById('end-pts-l').textContent=l+' pts';
-  const newS=saveRecord('santiago',s), newL=saveRecord('luca',l);
-  document.getElementById('end-rec-s').textContent=newS?'🏅 ¡Nuevo record!':'';
-  document.getElementById('end-rec-l').textContent=newL?'🏅 ¡Nuevo record!':'';
-  let trophy='🏆', title='', msg='';
-  if(s>l){trophy='🧒';title='¡Ganó Santiago!';msg='¡Felicitaciones Santiago! Luca, ¡la próxima es tuya!';}
-  else if(l>s){trophy='👦';title='¡Ganó Luca!';msg='¡Felicitaciones Luca! Santiago, ¡la próxima es tuya!';}
-  else{trophy='🤝';title='¡Empate!';msg='¡Los dos son unos campeones de la geografía!';}
-  document.getElementById('end-trophy').textContent=trophy;
-  document.getElementById('end-title').textContent=title;
-  document.getElementById('end-msg').textContent=msg;
-  showRecords();
-  launchConfetti();
-}
-
-function showRecords() {
+function showSelect(){
+  document.querySelectorAll('[id^="screen-"]').forEach(s=>s.style.display='none');
+  document.getElementById('screen-select').style.display='flex';
   const r=getRecords();
-  document.getElementById('records-list').innerHTML=
-    '<div class="record-row"><span>🧒 Santiago</span><span style="color:#f0c040;font-weight:700">'+(r.santiago||0)+' pts</span></div>'+
-    '<div class="record-row"><span>👦 Luca</span><span style="color:#f0c040;font-weight:700">'+(r.luca||0)+' pts</span></div>';
+  document.getElementById('rec-s-mini').textContent=r.santiago||0;
+  document.getElementById('rec-l-mini').textContent=r.luca||0;
+}
+function goSantiago(){
+  document.querySelectorAll('[id^="screen-"]').forEach(s=>s.style.display='none');
+  document.getElementById('screen-santiago-menu').style.display='flex';
+  const r=getRecords();document.getElementById('rec-s-menu').textContent=r.santiago||0;
+}
+function goLuca(){
+  document.querySelectorAll('[id^="screen-"]').forEach(s=>s.style.display='none');
+  document.getElementById('screen-luca-menu').style.display='flex';
+}
+function setSCat(c,el){sCat=c;document.querySelectorAll('#s-cats .cat-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function setSDiff(d,el){sDiff=d;document.querySelectorAll('.diff-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function setLCat(c,el){lCat=c;document.querySelectorAll('.luca-cat-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+
+// ─── SANTIAGO ───
+function startSantiago(){
+  let pool=S_QUESTIONS.filter(q=>(sCat==='all'||q.cat===sCat)&&q.diff===sDiff);
+  if(pool.length<5)pool=S_QUESTIONS.filter(q=>sCat==='all'||q.cat===sCat);
+  sQuestions=shuffle(pool).slice(0,14);sQ=0;sScore=0;sStreak=0;sAnswered=false;
+  document.querySelectorAll('[id^="screen-"]').forEach(s=>s.style.display='none');
+  document.getElementById('screen-santiago').style.display='block';
+  sLoadQ();
+}
+function sGetTime(){return sDiff==='facil'?20:sDiff==='medio'?15:10;}
+function sGetPts(){return sDiff==='facil'?10:sDiff==='medio'?15:20;}
+function sLoadQ(){
+  if(sQ>=sQuestions.length){sEnd();return;}
+  const q=sQuestions[sQ];sAnswered=false;
+  document.getElementById('s-prog').style.width=(sQ/sQuestions.length*100)+'%';
+  document.getElementById('s-emoji').textContent=q.emoji;
+  const cb=document.getElementById('s-cat-badge');cb.textContent=q.catL;cb.className='badge '+(q.badge||'badge-geo');
+  const db=document.getElementById('s-diff-badge');db.textContent=sDiff==='facil'?'😊 Fácil':sDiff==='medio'?'🤔 Medio':'🔥 Difícil';db.className='diff-badge '+sDiff;
+  document.getElementById('s-qtext').textContent=q.q;
+  document.getElementById('s-feedback').className='feedback';
+  document.getElementById('s-next').classList.remove('show');
+  document.getElementById('s-streak').textContent=sStreak>=3?'🔥 ¡Racha de '+sStreak+'!':sStreak>=2?'⚡ '+sStreak+' seguidas':'';
+  const c=document.getElementById('s-opts');c.innerHTML='';
+  q.opts.forEach((opt,i)=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;btn.onclick=()=>sAnswer(i,q.ans,q.opts[q.ans]);c.appendChild(btn);});
+  sStartTimer();
+}
+function sStartTimer(){clearInterval(sTimer);sTimeLeft=sGetTime();sUpdateTimer();sTimer=setInterval(()=>{sTimeLeft--;sUpdateTimer();if(sTimeLeft<=0){clearInterval(sTimer);sTimeout();}},1000);}
+function sUpdateTimer(){document.getElementById('s-timer-num').textContent=sTimeLeft;const total=sGetTime(),offset=113*(1-sTimeLeft/total);const c=document.getElementById('s-timer-circle');c.style.strokeDashoffset=offset;c.style.stroke=sTimeLeft<=5?'#dc3545':sTimeLeft<=8?'#f0c040':'#4a9eda';}
+function sTimeout(){if(sAnswered)return;sAnswered=true;sStreak=0;document.querySelectorAll('#s-opts .opt').forEach(b=>b.disabled=true);document.querySelectorAll('#s-opts .opt')[sQuestions[sQ].ans].classList.add('correct');const fb=document.getElementById('s-feedback');fb.textContent='⏰ ¡Tiempo! Era: '+sQuestions[sQ].opts[sQuestions[sQ].ans];fb.className='feedback show timeout';document.getElementById('s-next').classList.add('show');}
+function sAnswer(chosen,correct,correctText){if(sAnswered)return;sAnswered=true;clearInterval(sTimer);const btns=document.querySelectorAll('#s-opts .opt');btns.forEach(b=>b.disabled=true);btns[correct].classList.add('correct');const fb=document.getElementById('s-feedback');const pts=sGetPts(),bonus=Math.floor(sTimeLeft/sGetTime()*pts*0.5);if(chosen===correct){const earned=pts+bonus;sScore+=earned;sStreak++;document.getElementById('s-score').textContent=sScore;fb.textContent='¡Correcto! +'+earned+' pts';fb.className='feedback show ok';}else{btns[chosen].classList.add('wrong');sStreak=0;fb.textContent='¡Casi! La correcta era: '+correctText;fb.className='feedback show nope';}document.getElementById('s-next').classList.add('show');}
+function sNextQ(){sQ++;sLoadQ();}
+function sEnd(){
+  clearInterval(sTimer);document.querySelectorAll('[id^="screen-"]').forEach(s=>s.style.display='none');document.getElementById('screen-end-s').style.display='block';
+  document.getElementById('end-s-pts').textContent=sScore+' pts';
+  const isNew=saveRecord('santiago',sScore);document.getElementById('s-rec-badge').classList.toggle('show',isNew);
+  const pct=sScore/(sQuestions.length*sGetPts());
+  let trophy='🏆',msg='';
+  if(pct>=0.9){trophy='🥇';msg='¡Eres un genio, Santiago! Puntaje increíble 🌟';}
+  else if(pct>=0.7){trophy='🏆';msg='¡Excelente trabajo, Santiago! Sigue así 💪';}
+  else if(pct>=0.5){trophy='🥈';msg='¡Bien hecho! Sigue practicando 📚';}
+  else{trophy='💪';msg='¡Buen intento! Inténtalo de nuevo 🔄';}
+  document.getElementById('end-trophy-s').textContent=trophy;document.getElementById('end-s-msg').textContent=msg;
+  launchConfetti('confetti-s','#185FA5');
 }
 
-function showStart() {
-  document.getElementById('screen-game').style.display='none';
-  document.getElementById('screen-end').style.display='none';
-  document.getElementById('screen-map').style.display='none';
-  document.getElementById('screen-start').style.display='flex';
-  updateStartRecords();
+// ─── LUCA ───
+function startLuca(){
+  let pool=lCat==='todo'?L_QUESTIONS:L_QUESTIONS.filter(q=>q.cat===lCat);
+  lQuestions=shuffle(pool).slice(0,10);lQ=0;lStars=0;lAnswered=false;
+  document.querySelectorAll('[id^="screen-"]').forEach(s=>s.style.display='none');
+  document.getElementById('screen-luca').style.display='block';
+  lLoadQ();
 }
-
-// MODO MAPA
-function showMap() {
-  mapCorrect=0; mapTotal=0; mapQIdx=0;
-  document.getElementById('screen-start').style.display='none';
-  document.getElementById('screen-map').style.display='block';
-  loadMapQ();
-}
-
-function loadMapQ() {
-  const mqs = shuffle(MAP_QUESTIONS);
-  const q = mqs[mapQIdx%mqs.length];
-  document.getElementById('mq-emoji').textContent=q.emoji;
-  document.getElementById('mq-text').textContent=q.q;
-  document.getElementById('map-score').textContent='Aciertos: '+mapCorrect+' | Preguntas: '+mapTotal;
-  const grid=document.getElementById('map-grid');
-  grid.innerHTML='';
-  shuffle(q.options).forEach(country=>{
-    const div=document.createElement('div');
-    div.className='map-country';
-    div.innerHTML='<span class="flag">'+(FLAGS[country]||'🏳️')+'</span>'+country;
-    div.onclick=()=>answerMap(country,q.answer,div,q.options);
+function lLoadQ(){
+  if(lQ>=lQuestions.length){lEnd();return;}
+  const q=lQuestions[lQ];lAnswered=false;
+  document.getElementById('l-prog').style.width=(lQ/lQuestions.length*100)+'%';
+  document.getElementById('l-qemoji').textContent=q.correct.e;
+  document.getElementById('l-qtext').textContent=q.q;
+  document.getElementById('l-feedback').className='luca-feedback';
+  document.getElementById('l-next').classList.remove('show');
+  // construir opciones — mezclar correcto + 3 incorrectos
+  const allOpts=shuffle([q.correct,...q.wrong]).slice(0,4);
+  const grid=document.getElementById('l-opts');grid.innerHTML='';
+  allOpts.forEach(opt=>{
+    const div=document.createElement('div');div.className='luca-opt';
+    div.innerHTML='<span class="lopt-emoji">'+opt.e+'</span><span class="lopt-label">'+opt.l+'</span>';
+    div.onclick=()=>lAnswer(opt.e===q.correct.e,div,grid);
     grid.appendChild(div);
   });
-}
-
-function answerMap(chosen, correct, el, options) {
-  mapTotal++;
-  document.querySelectorAll('.map-country').forEach(d=>{
-    d.classList.add('disabled');
-    d.onclick=null;
-    if(d.textContent.includes(correct)) d.classList.add('correct-map');
-  });
-  if(chosen===correct){mapCorrect++;el.classList.add('correct-map');}
-  else{el.classList.add('wrong-map');}
-  document.getElementById('map-score').textContent='Aciertos: '+mapCorrect+' | Preguntas: '+mapTotal;
-  setTimeout(()=>{mapQIdx++;loadMapQ();},1500);
-}
-
-// CONFETTI
-function launchConfetti() {
-  const canvas=document.getElementById('confetti-canvas');
-  const ctx=canvas.getContext('2d');
-  canvas.width=window.innerWidth; canvas.height=window.innerHeight;
-  const pieces=Array.from({length:80},()=>({
-    x:Math.random()*canvas.width, y:Math.random()*canvas.height-canvas.height,
-    r:Math.random()*6+3, c:['#f0c040','#185FA5','#28a745','#dc3545','#a855f7'][Math.floor(Math.random()*5)],
-    d:Math.random()*3+1, s:Math.random()*2-1
-  }));
-  let frame=0;
-  function draw(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    pieces.forEach(p=>{
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=p.c; ctx.fill();
-      p.y+=p.d; p.x+=p.s;
-      if(p.y>canvas.height){p.y=-10; p.x=Math.random()*canvas.width;}
-    });
-    frame++; if(frame<200) requestAnimationFrame(draw); else ctx.clearRect(0,0,canvas.width,canvas.height);
+  // pronunciar la pregunta si el browser lo soporta
+  if(window.speechSynthesis){
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(q.q);u.lang='es-ES';u.rate=0.85;
+    window.speechSynthesis.speak(u);
   }
+}
+function lAnswer(isCorrect,el,grid){
+  if(lAnswered)return;lAnswered=true;
+  grid.querySelectorAll('.luca-opt').forEach(d=>d.classList.add('disabled'));
+  const fb=document.getElementById('l-feedback');
+  if(isCorrect){
+    el.classList.add('correct-l');lStars++;fb.textContent='🎉';fb.className='luca-feedback show';
+    if(window.speechSynthesis){const u=new SpeechSynthesisUtterance('¡Muy bien!');u.lang='es-ES';window.speechSynthesis.speak(u);}
+  }else{
+    el.classList.add('wrong-l');
+    grid.querySelectorAll('.luca-opt:not(.wrong-l)').forEach(d=>{if(lQuestions[lQ]&&d.querySelector('.lopt-emoji').textContent===lQuestions[lQ].correct.e)d.classList.add('correct-l');});
+    fb.textContent='😅';fb.className='luca-feedback show';
+    if(window.speechSynthesis){const u=new SpeechSynthesisUtterance('¡Casi! Inténtalo de nuevo');u.lang='es-ES';window.speechSynthesis.speak(u);}
+  }
+  // estrellas
+  const stars='⭐'.repeat(lStars)+'☆'.repeat(lQ+1-lStars);
+  document.getElementById('l-stars').textContent=stars.slice(0,5)||'☆☆☆☆☆';
+  document.getElementById('l-next').classList.add('show');
+}
+function lNextQ(){lQ++;lLoadQ();}
+function lEnd(){
+  window.speechSynthesis&&window.speechSynthesis.cancel();
+  document.querySelectorAll('[id^="screen-"]').forEach(s=>s.style.display='none');document.getElementById('screen-end-l').style.display='block';
+  const starsStr='⭐'.repeat(lStars)+'☆'.repeat(lQuestions.length-lStars);
+  document.getElementById('end-l-stars').textContent=starsStr;
+  const isNew=saveRecord('luca',lStars);document.getElementById('l-rec-badge').classList.toggle('show',isNew);
+  let trophy='🌟',msg='';
+  if(lStars===lQuestions.length){trophy='🥇';msg='¡PERFECTO! ¡Luca lo sabe todo! 🎉🎉🎉';}
+  else if(lStars>=lQuestions.length*0.8){trophy='🏆';msg='¡Muy bien, Luca! ¡Eres muy inteligente! 🌟';}
+  else if(lStars>=lQuestions.length*0.5){trophy='😊';msg='¡Bien hecho, Luca! ¡Sigue practicando! 💜';}
+  else{trophy='💜';msg='¡Buen intento, Luca! ¡La próxima vez mejor! 🎮';}
+  document.getElementById('end-trophy-l').textContent=trophy;document.getElementById('end-l-msg').textContent=msg;
+  launchConfetti('confetti-l','#a855f7');
+}
+
+function launchConfetti(id,color){
+  const canvas=document.getElementById(id);const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const colors=[color,'#f0c040','#28a745','#ff6b35','#00d4aa','#ff69b4'];
+  const pieces=Array.from({length:120},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,r:Math.random()*7+3,c:colors[Math.floor(Math.random()*colors.length)],d:Math.random()*3+1,s:Math.random()*2-1}));
+  let frame=0;
+  function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);pieces.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.c;ctx.fill();p.y+=p.d;p.x+=p.s;if(p.y>canvas.height){p.y=-10;p.x=Math.random()*canvas.width;}});frame++;if(frame<260)requestAnimationFrame(draw);else ctx.clearRect(0,0,canvas.width,canvas.height);}
   draw();
 }
 
-updateStartRecords();
+showSelect();
 </script>
 </body>
 </html>
