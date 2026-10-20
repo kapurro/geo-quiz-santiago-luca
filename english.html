@@ -1,0 +1,1131 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>window.GEOQUIZ=true</script></head><body>
+<title>Petits Pas English</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lexend:wght@400;600&display=swap">
+<style>
+/* Layout: one-screen app — a sea-voyage map of islands (levels) with unit "stones"; full-screen exercise stage. Single bright theme by choice. */
+:root {
+  --sky: #e8f5fb;
+  --sea: #1b6fa0;
+  --sea-deep: #0f4a6e;
+  --sand: #f7dc93;
+  --coral: #ef5f4f;
+  --leaf: #239a5c;
+  --ink: #15304a;
+  --ink-soft: #4d6a83;
+  --card: #ffffff;
+  --line: #cfe3ee;
+  --gold: #f3b20e;
+  --display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Lexend", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--sky); color: var(--ink); font-family: var(--body); font-size: 16px;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  background-image: radial-gradient(circle at 15% 110%, #cbe9f6 0 30%, transparent 31%), radial-gradient(circle at 90% -10%, #fff6d8 0 25%, transparent 26%);
+  background-attachment: fixed;
+}
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+#app { max-width: 760px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 24px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.1; text-wrap: balance; }
+
+/* top bar */
+.bar { display: flex; align-items: center; gap: 10px; padding-block: 4px 12px; }
+.bar .who { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 1.25rem; }
+.bar .spacer { flex: 1; }
+.pill { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 2px solid var(--line); border-radius: 999px;
+  padding: 4px 12px; font-family: var(--display); font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.iconbtn { width: 46px; height: 46px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); font-size: 1.35rem; display: grid; place-items: center; }
+.iconbtn:active { transform: translateY(2px); }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--sand); display: grid; place-items: center; font-size: 1.6rem; flex: none; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 0 28px; border-radius: 20px;
+  font-family: var(--display); font-weight: 800; font-size: 1.35rem; background: var(--leaf); color: #fff; box-shadow: 0 5px 0 #17703f; }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #17703f; }
+.btn.blue { background: var(--sea); box-shadow: 0 5px 0 var(--sea-deep); }
+.btn.ghost { background: var(--card); color: var(--ink); box-shadow: 0 5px 0 var(--line); border: 2px solid var(--line); }
+.btn.coral { background: var(--coral); box-shadow: 0 5px 0 #b8402f; }
+.btn.small { min-height: 46px; font-size: 1.05rem; padding: 0 18px; border-radius: 14px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+
+/* profile pick */
+.hello { padding-block: 24px 8px; }
+.hello h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); color: var(--sea-deep); }
+.hello p { color: var(--ink-soft); margin: 6px 0 0; }
+.kids { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
+.kidcard { background: var(--card); border: 3px solid var(--line); border-radius: 28px; padding: 22px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; box-shadow: 0 6px 0 var(--line); }
+.kidcard:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--line); }
+.kidcard .big { font-size: 4.2rem; width: 110px; height: 110px; border-radius: 50%; background: var(--sand); display: grid; place-items: center; }
+.kidcard b { font-family: var(--display); font-size: 1.6rem; }
+.kidcard small { color: var(--ink-soft); }
+.kidcard .status { font-size: .9rem; padding: 3px 10px; border-radius: 999px; background: #e3f4ea; color: #17703f; }
+.kidcard .status.todo { background: #fff1d1; color: #8a5a00; }
+.foot { margin-top: auto; padding-top: 28px; display: flex; justify-content: center; }
+.linkbtn { color: var(--ink-soft); text-decoration: underline; font-size: .95rem; padding: 10px; }
+
+/* map */
+.today { background: var(--card); border: 3px solid var(--line); border-radius: 26px; padding: 18px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.today .txt { flex: 1 1 220px; min-width: 0; }
+.today h2 { font-size: 1.6rem; }
+.today p { margin: 4px 0 0; color: var(--ink-soft); }
+.island { margin-top: 22px; border-radius: 30px; padding: 16px 12px 22px; position: relative; overflow: hidden; }
+.island h3 { font-size: 1.25rem; color: var(--sea-deep); padding-left: 8px; display: flex; gap: 8px; align-items: baseline; }
+.island h3 span { font-family: var(--body); font-size: .8rem; color: var(--ink-soft); font-weight: 400; letter-spacing: .04em; text-transform: uppercase; }
+.path { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; }
+.stone { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: 2.3rem; background: var(--card); border: 4px solid var(--line); position: relative; }
+.stone.done { background: var(--gold); border-color: #d08f00; }
+.stone.current { background: var(--leaf); border-color: #17703f; animation: bob 2.4s ease-in-out infinite; }
+.stone.locked { filter: grayscale(1); opacity: .55; }
+.stone .lbl { position: absolute; top: 50%; transform: translateY(-50%); width: max-content; max-width: 120px; line-height: 1.15; font-size: .85rem; font-family: var(--display); font-weight: 700; color: var(--ink); background: rgba(255,255,255,.85); padding: 2px 10px; border-radius: 10px; }
+.stone .lbl.r { left: 96px; } .stone .lbl.l { right: 96px; }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+.dots { width: 6px; height: 14px; border-left: 4px dotted rgba(21,48,74,.25); }
+
+/* stage */
+.stage { flex: 1; display: flex; flex-direction: column; gap: 18px; }
+.progress { height: 18px; border-radius: 999px; background: var(--card); border: 2px solid var(--line); overflow: hidden; flex: 1; }
+.progress > i { display: block; height: 100%; background: var(--leaf); border-radius: 999px; transition: width .4s; }
+.prompt { display: flex; align-items: center; gap: 12px; }
+.prompt h2 { font-size: clamp(1.25rem, 4.5vw, 1.7rem); flex: 1; min-width: 0; }
+.speak { width: 76px; height: 76px; border-radius: 24px; background: var(--sea); color: #fff; font-size: 2.2rem; display: grid; place-items: center; box-shadow: 0 5px 0 var(--sea-deep); flex: none; }
+.speak:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sea-deep); }
+.speak.slow { width: 56px; height: 56px; font-size: 1.5rem; border-radius: 18px; background: #5aa6cf; }
+.tag { align-self: flex-start; font-family: var(--display); font-weight: 700; font-size: .9rem; letter-spacing: .05em; text-transform: uppercase; padding: 3px 12px; border-radius: 999px; background: var(--sand); }
+.tag.test { background: var(--coral); color: #fff; }
+.tag.review { background: #d8ecf7; color: var(--sea-deep); }
+
+.choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.choices.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 460px) { .choices.three { grid-template-columns: repeat(3, 1fr); gap: 10px; } }
+.choice { background: var(--card); border: 4px solid var(--line); border-radius: 26px; min-height: 130px; display: grid; place-items: center; padding: 10px; box-shadow: 0 6px 0 var(--line); transition: transform .1s; }
+.choice:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--line); }
+.choice.word { font-family: var(--display); font-weight: 800; font-size: clamp(1.3rem, 5vw, 1.9rem); min-height: 96px; }
+.choice.ok { border-color: var(--leaf); background: #e3f6eb; box-shadow: 0 6px 0 var(--leaf); }
+.choice.bad { border-color: var(--coral); background: #fde7e4; animation: shake .35s; }
+.choice.dim { opacity: .35; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+.pic { font-size: clamp(3.4rem, 13vw, 5rem); line-height: 1; display: grid; place-items: center; }
+.pic.huge { font-size: clamp(6rem, 26vw, 9rem); }
+.swatch { width: 74%; aspect-ratio: 1; max-width: 120px; border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%; border: 3px solid rgba(0,0,0,.12); }
+.huge .swatch { max-width: 200px; width: 200px; }
+.numcard { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.numcard b { font-family: var(--display); font-size: clamp(2.6rem, 10vw, 3.8rem); line-height: 1; color: var(--sea-deep); }
+.huge .numcard b { font-size: 6rem; }
+.numcard .stars { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; max-width: 120px; font-size: .9rem; line-height: 1.1; }
+.frcard { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 5vw, 1.8rem); color: var(--sea-deep); background: var(--sand); padding: 10px 14px; border-radius: 16px; }
+.huge .frcard { font-size: 2.6rem; }
+
+.hero { background: var(--card); border: 4px solid var(--line); border-radius: 32px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.hero .en { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 9vw, 3.4rem); color: var(--sea-deep); line-height: 1.05; }
+.hero .en .first { color: var(--coral); }
+.hero .fr { color: var(--ink-soft); font-size: 1.05rem; }
+.hero .letter { font-family: var(--display); font-weight: 800; font-size: 4.2rem; line-height: 1; color: var(--coral); }
+
+.yn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.yn button { min-height: 110px; border-radius: 28px; font-size: 3.4rem; font-family: var(--display); color: #fff; }
+.yn .yes { background: var(--leaf); box-shadow: 0 6px 0 #17703f; }
+.yn .no { background: var(--coral); box-shadow: 0 6px 0 #b8402f; }
+.yn button:active { transform: translateY(4px); }
+
+.slots { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; min-height: 72px; }
+.slot { min-width: 56px; height: 66px; border-radius: 16px; border: 3px dashed var(--line); background: rgba(255,255,255,.6); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 2rem; padding: 0 8px; }
+.slot.filled { border-style: solid; border-color: var(--leaf); background: #e3f6eb; }
+.tiles { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.tile { min-width: 62px; height: 66px; padding: 0 14px; border-radius: 16px; background: var(--card); border: 3px solid var(--line); box-shadow: 0 5px 0 var(--line); font-family: var(--display); font-weight: 800; font-size: 1.9rem; }
+.tile.wordtile { font-size: 1.4rem; }
+.tile.used { visibility: hidden; }
+.tile.bad { border-color: var(--coral); animation: shake .35s; }
+
+.memory { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.memory.c3 { grid-template-columns: repeat(3, 1fr); }
+.mcard { aspect-ratio: 1; border-radius: 20px; background: var(--sea); box-shadow: 0 5px 0 var(--sea-deep); display: grid; place-items: center; font-size: 2rem; color: #fff; overflow: hidden; }
+.mcard.open, .mcard.found { background: var(--card); border: 3px solid var(--line); box-shadow: none; color: var(--ink); }
+.mcard.found { border-color: var(--leaf); background: #e3f6eb; }
+.mcard .pic { font-size: clamp(2rem, 9vw, 3rem); }
+.mcard .w { font-family: var(--display); font-weight: 800; font-size: clamp(.95rem, 3.6vw, 1.3rem); padding: 4px; text-align: center; }
+
+.pond { position: relative; height: min(52vh, 420px); border-radius: 30px; background: linear-gradient(#bfe6f7, #7cc6e8); overflow: hidden; border: 4px solid var(--line); }
+.bubble { position: absolute; width: 104px; height: 104px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff 0 12%, rgba(255,255,255,.55) 13% 40%, rgba(255,255,255,.25) 70%); border: 3px solid rgba(255,255,255,.9); display: grid; place-items: center; animation: rise linear infinite; }
+.bubble .pic { font-size: 3rem; }
+.bubble.pop { animation: pop .3s forwards; }
+.bubble.bad { animation: shake .35s; }
+@keyframes rise { from { transform: translateY(0); } to { transform: translateY(calc(-1 * min(52vh, 420px) - 120px)); } }
+@keyframes pop { to { transform: scale(1.6); opacity: 0; } }
+
+.feedback { position: fixed; left: 0; right: 0; bottom: 0; padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; justify-content: center; z-index: 20; pointer-events: none; }
+.feedback .inner { pointer-events: auto; max-width: 728px; width: 100%; border-radius: 26px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; font-family: var(--display); font-weight: 800; font-size: 1.5rem; animation: up .25s; }
+.feedback .ok { background: #d6f3e2; color: #17703f; border: 3px solid var(--leaf); }
+.feedback .no { background: #fde2dd; color: #a33424; border: 3px solid var(--coral); }
+.feedback .inner .msg { flex: 1; min-width: 0; }
+.feedback .inner small { display: block; font-family: var(--body); font-weight: 400; font-size: .95rem; }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+
+.done { padding-top: 20px; }
+.done .trophy { font-size: 6rem; line-height: 1; animation: bob 2s ease-in-out infinite; }
+.done h1 { font-size: clamp(2rem, 7vw, 2.8rem); color: var(--sea-deep); }
+.starsrow { font-size: 3rem; letter-spacing: 6px; }
+.stat3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 480px; }
+.stat3 div { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 10px; }
+.stat3 b { display: block; font-family: var(--display); font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+.stat3 small { color: var(--ink-soft); font-size: .8rem; }
+.album { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 520px; }
+.album span { width: 52px; height: 52px; border-radius: 50%; background: var(--card); border: 2px solid var(--gold); display: grid; place-items: center; font-size: 1.7rem; }
+.album span.empty { border: 2px dashed var(--line); opacity: .6; font-size: 1rem; }
+
+/* parents */
+.panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.panel h2 { font-size: 1.4rem; }
+.panel h3 { font-size: 1.1rem; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; color: var(--ink-soft); }
+.field input, .field select { font: inherit; font-size: 1rem; color: var(--ink); padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.avpick { display: flex; flex-wrap: wrap; gap: 6px; }
+.avpick button { width: 44px; height: 44px; border-radius: 50%; font-size: 1.5rem; background: var(--sky); border: 2px solid transparent; }
+.avpick button.sel { border-color: var(--leaf); background: #e3f6eb; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--ink-soft); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+td.num { font-variant-numeric: tabular-nums; }
+.note { font-size: .88rem; color: var(--ink-soft); line-height: 1.5; }
+.cal { display: flex; gap: 4px; flex-wrap: wrap; }
+.cal i { width: 22px; height: 22px; border-radius: 6px; background: var(--sky); border: 1px solid var(--line); display: grid; place-items: center; font-style: normal; font-size: .7rem; }
+.cal i.on { background: var(--gold); border-color: #d08f00; }
+.overlay { position: fixed; inset: 0; background: rgba(15,74,110,.45); display: grid; place-items: center; z-index: 30; padding: 16px; }
+.overlay .box { background: var(--card); border-radius: 26px; padding: 22px; max-width: 420px; width: 100%; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.overlay .box h2 { font-size: 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; } .bubble { animation: none !important; } }
+</style>
+<div id="app"></div>
+<script>
+// ===== CURRICULUM =====
+// Format par ligne : anglais | français | image (emoji, couleur #hex, ou nombre)
+// Phonics : lettre:anglais | français | emoji
+// tr: "all" = les deux enfants, "grand" = seulement le parcours lecture (7 ans+)
+const ISLANDS = [
+  { n: 1, name: "Île des Premiers Mots", sea: "#7cc6e8" },
+  { n: 2, name: "Île du Quotidien", sea: "#86d3b5" },
+  { n: 3, name: "Île de la Maison", sea: "#f4c46a" },
+  { n: 4, name: "Île de l'Aventure", sea: "#f39b7f" },
+  { n: 5, name: "Île des Phrases", sea: "#b9a3e8" },
+];
+
+const UNITS_RAW = [
+  // ---------- ÎLE 1 ----------
+  { id: "greet", isl: 1, t: "Bonjour !", icon: "👋", kind: "word", tr: "all", items: `
+hello|bonjour|👋; good morning|bon matin|🌅; good night|bonne nuit|🌙; thank you|merci|🙏;
+yes|oui|👍; no|non|👎; sorry|pardon|😔; I love you|je t'aime|🥰` },
+  { id: "colors", isl: 1, t: "Les couleurs", icon: "🎨", kind: "color", tr: "all", items: `
+red|rouge|#e53935; blue|bleu|#1e6fd9; yellow|jaune|#fdd835; green|vert|#2e9d4f; orange|orange|#fb8c00;
+purple|violet|#8e44ad; pink|rose|#f48fb1; black|noir|#222222; white|blanc|#ffffff; brown|brun|#8d5a2b` },
+  { id: "num1", isl: 1, t: "Compter 1 à 10", icon: "🔢", kind: "number", tr: "all", items: `
+one|un|1; two|deux|2; three|trois|3; four|quatre|4; five|cinq|5; six|six|6; seven|sept|7;
+eight|huit|8; nine|neuf|9; ten|dix|10` },
+  { id: "farm", isl: 1, t: "La ferme", icon: "🐄", kind: "word", tr: "all", items: `
+cow|vache|🐄; pig|cochon|🐖; horse|cheval|🐎; sheep|mouton|🐑; chicken|poule|🐔; duck|canard|🦆;
+goat|chèvre|🐐; dog|chien|🐕; cat|chat|🐈; rabbit|lapin|🐇` },
+  { id: "fruits", isl: 1, t: "Les fruits", icon: "🍎", kind: "word", tr: "all", items: `
+apple|pomme|🍎; banana|banane|🍌; orange|orange|🍊; grapes|raisins|🍇; strawberry|fraise|🍓;
+pear|poire|🍐; lemon|citron|🍋; watermelon|melon d'eau|🍉; cherry|cerise|🍒; pineapple|ananas|🍍` },
+  { id: "family", isl: 1, t: "La famille", icon: "👨‍👩‍👧", kind: "word", tr: "all", items: `
+mom|maman|👩; dad|papa|👨; baby|bébé|👶; brother|frère|👦; sister|sœur|👧; grandma|grand-maman|👵;
+grandpa|grand-papa|👴; family|famille|👨‍👩‍👧‍👦` },
+  { id: "abc1", isl: 1, t: "Les sons A à H", icon: "🔤", kind: "phonics", tr: "grand", items: `
+a:ant|fourmi|🐜; b:ball|ballon|⚽; c:cat|chat|🐈; d:dog|chien|🐕; e:egg|œuf|🥚; f:fish|poisson|🐟;
+g:goat|chèvre|🐐; h:hat|chapeau|🎩` },
+
+  // ---------- ÎLE 2 ----------
+  { id: "body", isl: 2, t: "Mon corps", icon: "✋", kind: "word", tr: "all", items: `
+eye|œil|👁️; ear|oreille|👂; nose|nez|👃; mouth|bouche|👄; hand|main|✋; foot|pied|🦶; leg|jambe|🦵;
+arm|bras|💪; hair|cheveux|💇; tooth|dent|🦷` },
+  { id: "clothes", isl: 2, t: "Les vêtements", icon: "👕", kind: "word", tr: "all", items: `
+shirt|chandail|👕; pants|pantalon|👖; dress|robe|👗; cap|casquette|🧢; shoes|souliers|👟; socks|bas|🧦;
+coat|manteau|🧥; mittens|mitaines|🧤; scarf|foulard|🧣; boots|bottes|🥾` },
+  { id: "toys", isl: 2, t: "Les jouets", icon: "🧸", kind: "word", tr: "all", items: `
+ball|ballon|⚽; teddy bear|ourson|🧸; kite|cerf-volant|🪁; blocks|blocs|🧱; puzzle|casse-tête|🧩;
+balloon|ballon gonflable|🎈; yo-yo|yo-yo|🪀; robot|robot|🤖; drum|tambour|🥁; doll|poupée|🪆` },
+  { id: "food", isl: 2, t: "Miam ! La nourriture", icon: "🍕", kind: "word", tr: "all", items: `
+bread|pain|🍞; cheese|fromage|🧀; egg|œuf|🥚; milk|lait|🥛; water|eau|💧; pizza|pizza|🍕; cake|gâteau|🍰;
+cookie|biscuit|🍪; ice cream|crème glacée|🍦; soup|soupe|🍲; rice|riz|🍚; pancakes|crêpes|🥞` },
+  { id: "wild", isl: 2, t: "Les animaux sauvages", icon: "🦁", kind: "word", tr: "all", items: `
+lion|lion|🦁; tiger|tigre|🐯; elephant|éléphant|🐘; monkey|singe|🐒; giraffe|girafe|🦒; zebra|zèbre|🦓;
+bear|ours|🐻; snake|serpent|🐍; frog|grenouille|🐸; bird|oiseau|🐦; moose|orignal|🫎; fox|renard|🦊` },
+  { id: "num2", isl: 2, t: "Compter 11 à 20", icon: "🔟", kind: "number", tr: "all", items: `
+eleven|onze|11; twelve|douze|12; thirteen|treize|13; fourteen|quatorze|14; fifteen|quinze|15;
+sixteen|seize|16; seventeen|dix-sept|17; eighteen|dix-huit|18; nineteen|dix-neuf|19; twenty|vingt|20` },
+  { id: "veg", isl: 2, t: "Les légumes", icon: "🥕", kind: "word", tr: "all", items: `
+carrot|carotte|🥕; potato|patate|🥔; tomato|tomate|🍅; corn|maïs|🌽; broccoli|brocoli|🥦; pepper|poivron|🫑;
+onion|oignon|🧅; mushroom|champignon|🍄; cucumber|concombre|🥒; lettuce|laitue|🥬` },
+  { id: "abc2", isl: 2, t: "Les sons I à P", icon: "🔤", kind: "phonics", tr: "grand", items: `
+i:insect|insecte|🐛; j:juice|jus|🧃; k:kite|cerf-volant|🪁; l:lion|lion|🦁; m:moon|lune|🌙; n:nose|nez|👃;
+o:octopus|pieuvre|🐙; p:pig|cochon|🐖` },
+
+  // ---------- ÎLE 3 ----------
+  { id: "house", isl: 3, t: "Ma maison", icon: "🏠", kind: "word", tr: "all", items: `
+house|maison|🏠; door|porte|🚪; window|fenêtre|🪟; bed|lit|🛏️; chair|chaise|🪑; sofa|divan|🛋️;
+bathtub|bain|🛁; toilet|toilette|🚽; lamp|lampe|💡; key|clé|🔑; clock|horloge|🕰️` },
+  { id: "school", isl: 3, t: "L'école", icon: "🏫", kind: "word", tr: "all", items: `
+book|livre|📕; pencil|crayon|✏️; crayon|crayon de cire|🖍️; scissors|ciseaux|✂️; backpack|sac à dos|🎒;
+teacher|professeur|🧑‍🏫; school|école|🏫; paper|papier|📄; ruler|règle|📏; computer|ordinateur|💻` },
+  { id: "transport", isl: 3, t: "Les transports", icon: "🚌", kind: "word", tr: "all", items: `
+car|auto|🚗; bus|autobus|🚌; train|train|🚆; plane|avion|✈️; boat|bateau|⛵; bike|vélo|🚲; truck|camion|🚚;
+helicopter|hélicoptère|🚁; rocket|fusée|🚀; tractor|tracteur|🚜` },
+  { id: "weather", isl: 3, t: "La météo", icon: "🌦️", kind: "word", tr: "all", items: `
+sun|soleil|☀️; rain|pluie|🌧️; snow|neige|❄️; cloud|nuage|☁️; wind|vent|🌬️; rainbow|arc-en-ciel|🌈;
+storm|orage|⛈️; hot|chaud|🥵; cold|froid|🥶; umbrella|parapluie|☂️` },
+  { id: "feelings", isl: 3, t: "Mes émotions", icon: "😀", kind: "word", tr: "all", items: `
+happy|content|😀; sad|triste|😢; angry|fâché|😠; scared|peur|😨; tired|fatigué|😴; surprised|surpris|😲;
+silly|rigolo|🤪; sick|malade|🤒; calm|calme|😌; hungry|faim|😋` },
+  { id: "shapes", isl: 3, t: "Les formes", icon: "🔷", kind: "word", tr: "all", items: `
+circle|cercle|🟣; square|carré|🟪; triangle|triangle|🔺; star|étoile|⭐; heart|cœur|💜; diamond|losange|🔷` },
+  { id: "kitchen", isl: 3, t: "La cuisine", icon: "🍳", kind: "word", tr: "all", items: `
+spoon|cuillère|🥄; fork|fourchette|🍴; knife|couteau|🔪; plate|assiette|🍽️; cup|tasse|☕; bowl|bol|🥣;
+pan|poêle|🍳; glass|verre|🥛; bottle|bouteille|🍼; teapot|théière|🫖` },
+  { id: "abc3", isl: 3, t: "Les sons Q à Z", icon: "🔤", kind: "phonics", tr: "grand", items: `
+q:queen|reine|👸; r:rain|pluie|🌧️; s:sun|soleil|☀️; t:tree|arbre|🌳; u:umbrella|parapluie|☂️;
+v:van|camionnette|🚐; w:whale|baleine|🐳; y:yo-yo|yo-yo|🪀; z:zebra|zèbre|🦓` },
+
+  // ---------- ÎLE 4 ----------
+  { id: "actions", isl: 4, t: "Bouger !", icon: "🏃", kind: "word", tr: "all", items: `
+run|courir|🏃; walk|marcher|🚶; swim|nager|🏊; dance|danser|💃; sing|chanter|🎤; eat|manger|🍽️;
+drink|boire|🥤; sleep|dormir|😴; read|lire|📖; draw|dessiner|🎨; climb|grimper|🧗; jump|sauter|🤸` },
+  { id: "nature", isl: 4, t: "La nature", icon: "🌳", kind: "word", tr: "all", items: `
+tree|arbre|🌳; flower|fleur|🌸; leaf|feuille|🍃; grass|gazon|🌱; mountain|montagne|⛰️; river|rivière|🏞️;
+sea|mer|🌊; beach|plage|🏖️; rock|roche|🪨; moon|lune|🌙; volcano|volcan|🌋` },
+  { id: "sea", isl: 4, t: "Sous la mer", icon: "🐙", kind: "word", tr: "all", items: `
+fish|poisson|🐟; shark|requin|🦈; whale|baleine|🐳; dolphin|dauphin|🐬; octopus|pieuvre|🐙; crab|crabe|🦀;
+turtle|tortue|🐢; seal|phoque|🦭; jellyfish|méduse|🪼; shrimp|crevette|🦐` },
+  { id: "bugs", isl: 4, t: "Les petites bêtes", icon: "🐞", kind: "word", tr: "all", items: `
+bee|abeille|🐝; ant|fourmi|🐜; butterfly|papillon|🦋; ladybug|coccinelle|🐞; spider|araignée|🕷️;
+snail|escargot|🐌; worm|ver|🪱; fly|mouche|🪰; caterpillar|chenille|🐛; mosquito|maringouin|🦟` },
+  { id: "town", isl: 4, t: "En ville", icon: "🏙️", kind: "word", tr: "all", items: `
+hospital|hôpital|🏥; store|magasin|🏪; bank|banque|🏦; hotel|hôtel|🏨; park|parc|🛝; fire truck|camion de pompier|🚒;
+police car|auto de police|🚓; road|route|🛣️; bridge|pont|🌉; castle|château|🏰` },
+  { id: "jobs", isl: 4, t: "Les métiers", icon: "🧑‍🚒", kind: "word", tr: "all", items: `
+doctor|médecin|🧑‍⚕️; farmer|fermier|🧑‍🌾; cook|cuisinier|🧑‍🍳; firefighter|pompier|🧑‍🚒; police officer|policier|👮;
+pilot|pilote|🧑‍✈️; astronaut|astronaute|🧑‍🚀; artist|artiste|🧑‍🎨; mechanic|mécanicien|🧑‍🔧; scientist|scientifique|🧑‍🔬` },
+  { id: "music", isl: 4, t: "La musique", icon: "🎸", kind: "word", tr: "all", items: `
+guitar|guitare|🎸; piano|piano|🎹; drum|tambour|🥁; violin|violon|🎻; trumpet|trompette|🎺;
+saxophone|saxophone|🎷; microphone|micro|🎤; bell|cloche|🔔; radio|radio|📻; record|disque vinyle|💿` },
+  { id: "sports", isl: 4, t: "Les sports", icon: "🏒", kind: "word", tr: "all", items: `
+hockey|hockey|🏒; soccer|soccer|⚽; basketball|basketball|🏀; baseball|baseball|⚾; tennis|tennis|🎾;
+skating|patin|⛸️; skiing|ski|⛷️; football|football|🏈; golf|golf|⛳; swimming|natation|🏊` },
+  { id: "cvc", isl: 4, t: "Je lis 3 lettres", icon: "📖", kind: "phonics", tr: "grand", items: `
+c:cat|chat|🐈; h:hat|chapeau|🎩; b:bat|chauve-souris|🦇; m:map|carte|🗺️; p:pen|stylo|🖊️; b:bed|lit|🛏️;
+p:pig|cochon|🐖; b:bus|autobus|🚌; s:sun|soleil|☀️; c:cup|tasse|☕; b:box|boîte|📦; f:fox|renard|🦊` },
+
+  // ---------- ÎLE 5 ----------
+  { id: "iam", isl: 5, t: "I am…", icon: "🙋", kind: "sentence", tr: "all", items: `
+I am a boy|Je suis un garçon|👦; I am a girl|Je suis une fille|👧; I am happy|Je suis content|😀;
+I am tired|Je suis fatigué|😴; I am hungry|J'ai faim|😋; I am cold|J'ai froid|🥶; I am seven|J'ai sept ans|7️⃣` },
+  { id: "ilike", isl: 5, t: "I like…", icon: "❤️", kind: "sentence", tr: "all", items: `
+I like apples|J'aime les pommes|🍎; I like dogs|J'aime les chiens|🐕; I like pizza|J'aime la pizza|🍕;
+I like to swim|J'aime nager|🏊; I like ice cream|J'aime la crème glacée|🍦; I like books|J'aime les livres|📚;
+I like music|J'aime la musique|🎶` },
+  { id: "ihave", isl: 5, t: "I have…", icon: "🎁", kind: "sentence", tr: "all", items: `
+I have a cat|J'ai un chat|🐈; I have a ball|J'ai un ballon|⚽; I have two hands|J'ai deux mains|🙌;
+I have a brother|J'ai un frère|👦; I have a book|J'ai un livre|📕; I have a red hat|J'ai un chapeau rouge|👒` },
+  { id: "ican", isl: 5, t: "I can…", icon: "💪", kind: "sentence", tr: "all", items: `
+I can run|Je peux courir|🏃; I can jump|Je peux sauter|🤸; I can swim|Je peux nager|🏊; I can sing|Je peux chanter|🎤;
+I can draw|Je peux dessiner|🎨; I can read|Je peux lire|📖; I can skate|Je peux patiner|⛸️` },
+  { id: "opposites", isl: 5, t: "Les contraires", icon: "↔️", kind: "word", tr: "all", items: `
+big|gros|🐘; small|petit|🐭; fast|rapide|🐆; slow|lent|🐢; up|en haut|⬆️; down|en bas|⬇️;
+tall|grand|🦒; hot|chaud|🔥; cold|froid|🧊; old|vieux|👴; new|neuf|🆕` },
+  { id: "routine", isl: 5, t: "Ma journée", icon: "⏰", kind: "sentence", tr: "all", items: `
+I wake up|Je me réveille|⏰; I brush my teeth|Je brosse mes dents|🪥; I wash my hands|Je lave mes mains|🧼;
+I eat breakfast|Je déjeune|🥣; I go to school|Je vais à l'école|🏫; I play outside|Je joue dehors|⛄;
+I go to bed|Je vais au lit|🛏️` },
+  { id: "days", isl: 5, t: "Les jours", icon: "📅", kind: "word", tr: "grand", pic: "fr", items: `
+Monday|lundi|L; Tuesday|mardi|M; Wednesday|mercredi|M; Thursday|jeudi|J; Friday|vendredi|V;
+Saturday|samedi|S; Sunday|dimanche|D` },
+  { id: "questions", isl: 5, t: "Petites questions", icon: "❓", kind: "sentence", tr: "all", items: `
+What is your name|Comment t'appelles-tu ?|📛; How old are you|Quel âge as-tu ?|🎂; How are you|Comment vas-tu ?|🙂;
+Where is the cat|Où est le chat ?|🐈; What is this|Qu'est-ce que c'est ?|🎁; Can I play|Est-ce que je peux jouer ?|🎮` },
+  { id: "fetes", isl: 5, t: "Fêtes et saisons", icon: "🎃", kind: "word", tr: "all", items: `
+spring|printemps|🌷; summer|été|🏖️; fall|automne|🍂; winter|hiver|⛄; birthday|fête|🎂; Halloween|Halloween|🎃;
+Christmas|Noël|🎄; Easter|Pâques|🐣; gift|cadeau|🎁; party|party|🎉` },
+  { id: "fantasy", isl: 5, t: "Dragons et châteaux", icon: "🐉", kind: "word", tr: "all", items: `
+dinosaur|dinosaure|🦕; T-rex|T-rex|🦖; dragon|dragon|🐉; unicorn|licorne|🦄; ghost|fantôme|👻; monster|monstre|👾;
+fairy|fée|🧚; pirate|pirate|🏴‍☠️; king|roi|🤴; queen|reine|👸; wizard|magicien|🧙` },
+  { id: "digraph", isl: 5, t: "Les sons SH, CH, TH", icon: "🔤", kind: "phonics", tr: "grand", items: `
+sh:ship|bateau|🚢; sh:shoe|soulier|👞; sh:shark|requin|🦈; ch:cheese|fromage|🧀; ch:chick|poussin|🐤;
+ch:chair|chaise|🪑; th:thumb|pouce|👍; th:three|trois|3️⃣; th:think|penser|🤔` },
+  { id: "tens", isl: 5, t: "Compter jusqu'à 100", icon: "💯", kind: "number", tr: "grand", items: `
+thirty|trente|30; forty|quarante|40; fifty|cinquante|50; sixty|soixante|60; seventy|soixante-dix|70;
+eighty|quatre-vingts|80; ninety|quatre-vingt-dix|90; one hundred|cent|100` },
+];
+
+const UNITS = UNITS_RAW.map((u) => {
+  const items = u.items.split(";").map((s) => s.trim()).filter(Boolean).map((line) => {
+    let [en, fr, pic] = line.split("|").map((x) => x.trim());
+    let letter = null;
+    if (u.kind === "phonics") { const k = en.indexOf(":"); letter = en.slice(0, k); en = en.slice(k + 1); }
+    const it = { id: u.id + ":" + en, unit: u.id, en, fr, letter, kind: u.kind };
+    if (u.kind === "color") it.color = pic;
+    else if (u.kind === "number") it.num = parseInt(pic, 10);
+    else if (u.pic === "fr") it.frCard = true;
+    else it.emoji = pic;
+    return it;
+  });
+  return { ...u, items };
+});
+const UNIT_BY_ID = Object.fromEntries(UNITS.map((u) => [u.id, u]));
+const ITEM_BY_ID = {};
+UNITS.forEach((u) => u.items.forEach((it) => (ITEM_BY_ID[it.id] = it)));
+
+// ===== PETITS PAS ENGLISH — moteur =====
+// Méthode : une séance par jour (style Kumon), maîtrise ≥ seuil pour avancer,
+// répétition espacée (boîtes de Leitner), jeux variés (style Duolingo).
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const app = document.getElementById("app");
+const rnd = (n) => Math.floor(Math.random() * n);
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a) => a[rnd(a.length)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function dayKey(d = new Date()) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function addDays(key, n) { const [y, m, d] = key.split("-").map(Number); const dt = new Date(y, m - 1, d + n); return dayKey(dt); }
+const INTERVALS = [1, 1, 2, 4, 7, 14, 30]; // jours selon la boîte
+
+const AVATARS = ["🧒", "👦", "🦊", "🐼", "🦁", "🐸", "🐯", "🐧", "🦄", "🐙", "🦖", "🐨", "🐵", "🐳"];
+const STICKERS = ["🐠", "🦜", "🐢", "🦋", "🐬", "🦒", "🐞", "🦩", "🐿️", "🦔", "🐝", "🦉", "🐌", "🐡", "🦀", "🐊", "🦘", "🐇", "🦚", "🐋", "🦭", "🐉", "🦕", "🐈", "🐕", "🦓", "🐘", "🐻", "🐼", "🦦", "🐥", "🐺", "🦬", "🦌", "🐆", "🦥", "🐫", "🦙", "🐐", "🦢", "🐲", "🦈", "🐾", "🌟", "🏆"];
+
+// ---------- état ----------
+function newKid(name, avatar, track) {
+  return { id: "k" + Date.now().toString(36) + rnd(999), name, avatar, track, unit: 0, intro: {}, srs: {}, scores: {},
+    stickers: [], streak: 0, lastDay: null, sessions: {}, newPerDay: track === "petit" ? 3 : 4, pass: 90, extra: null };
+}
+let state = { v: 1, kids: [], voiceFr: true, savedAt: 0 };
+
+// ---------- sauvegarde : navigateur + base de données de l'artefact ----------
+const LS_KEY = "petitspas.v1";
+const Store = {
+  ref: null,
+  loadLocal() { try { const s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (s && s.kids) state = s; } catch (e) {} },
+  async connect() {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+      if (!db || !user) return;
+      const uid = await user.id();
+      if (!uid) return;
+      this.ref = db.collection("data/users/" + uid).doc("petitspas");
+      const snap = await this.ref.get();
+      if (snap.exists) {
+        const remote = snap.data().state;
+        if (remote && remote.kids && (remote.savedAt || 0) > (state.savedAt || 0)) { state = remote; this.saveLocal(); if (!S) render(); }
+      } else if (state.kids.length) { this.push(); }
+    } catch (e) { this.ref = null; }
+  },
+  saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} },
+  _t: null, _busy: false, _again: false,
+  save() { state.savedAt = Date.now(); this.saveLocal(); clearTimeout(this._t); this._t = setTimeout(() => this.push(), 1200); },
+  async push() {
+    if (!this.ref) return;
+    if (this._busy) { this._again = true; return; }
+    this._busy = true;
+    try { await this.ref.set({ state: JSON.parse(JSON.stringify(state)) }); } catch (e) {}
+    this._busy = false;
+    if (this._again) { this._again = false; this.push(); }
+  },
+};
+
+// ---------- voix ----------
+const Voice = {
+  en: null, fr: null, on: !!window.speechSynthesis,
+  init() {
+    if (!this.on) return;
+    const choose = () => {
+      const vs = speechSynthesis.getVoices();
+      const score = (v, langs, prefer) => { let s = 0; const i = langs.findIndex((l) => v.lang.replace("_", "-").toLowerCase().startsWith(l)); if (i < 0) return -1; s += 10 - i * 2; if (prefer.some((p) => v.name.includes(p))) s += 5; if (v.localService) s += 1; return s; };
+      const best = (langs, prefer) => vs.map((v) => [score(v, langs, prefer), v]).filter((x) => x[0] >= 0).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
+      this.en = best(["en-us", "en-ca", "en-gb", "en"], ["Google", "Samantha", "Aria", "Jenny", "Natural", "Ava"]);
+      this.fr = best(["fr-ca", "fr-fr", "fr"], ["Google", "Amélie", "Sylvie", "Natural", "Thomas"]);
+    };
+    choose(); speechSynthesis.onvoiceschanged = choose;
+  },
+  say(text, lang = "en", rate) {
+    if (!this.on) return Promise.resolve();
+    if (lang === "fr" && !state.voiceFr) return Promise.resolve();
+    return new Promise((res) => {
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang === "en" ? "en-US" : "fr-CA";
+        const v = lang === "en" ? this.en : this.fr; if (v) u.voice = v;
+        u.rate = rate || (lang === "en" ? 0.82 : 1);
+        u.pitch = 1.05;
+        let done = false; const fin = () => { if (!done) { done = true; res(); } };
+        u.onend = fin; u.onerror = fin; setTimeout(fin, 600 + text.length * 120);
+        speechSynthesis.speak(u);
+      } catch (e) { res(); }
+    });
+  },
+};
+
+// petits sons
+let actx = null;
+function tone(freqs, dur = 0.12, type = "sine", gap = 0.09) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f;
+      const t = actx.currentTime + i * gap; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+    });
+  } catch (e) {}
+}
+const sfx = { ok: () => tone([660, 880, 1320]), no: () => tone([300, 220], 0.18, "triangle", 0.12), pop: () => tone([900], 0.08, "square"), win: () => tone([523, 659, 784, 1046, 1318], 0.18, "sine", 0.11) };
+
+// ---------- parcours ----------
+const trackUnits = (kid) => UNITS.filter((u) => u.tr === "all" || kid.track === "grand");
+const curUnit = (kid) => trackUnits(kid)[kid.unit] || null;
+const isGrand = (kid) => kid.track === "grand";
+
+function pictureHTML(it, size = "") {
+  if (it.color) return `<div class="pic ${size}"><div class="swatch" style="background:${it.color}"></div></div>`;
+  if (it.num != null) {
+    const stars = it.num <= 20 ? `<div class="stars">${"⭐".repeat(it.num)}</div>` : "";
+    return `<div class="pic ${size}"><div class="numcard"><b>${it.num}</b>${stars}</div></div>`;
+  }
+  if (it.frCard) return `<div class="pic ${size}"><div class="frcard">${esc(it.fr)}</div></div>`;
+  return `<div class="pic ${size}">${it.emoji}</div>`;
+}
+
+// distracteurs : même unité d'abord (évite les images ambiguës), puis même île
+function distractors(it, n) {
+  const u = UNIT_BY_ID[it.unit];
+  const differs = (x) => x.en.toLowerCase() !== it.en.toLowerCase() && (x.emoji || x.color || x.num || x.fr) !== (it.emoji || it.color || it.num || it.fr);
+  let pool = shuffle(u.items.filter(differs));
+  if (pool.length < n) pool = pool.concat(shuffle(UNITS.filter((x) => x.isl === u.isl && x.id !== u.id && x.kind === u.kind).flatMap((x) => x.items).filter(differs)));
+  if (pool.length < n) pool = pool.concat(shuffle(UNITS.filter((x) => x.kind === "word").flatMap((x) => x.items).filter(differs)));
+  return pool.slice(0, n);
+}
+
+// quels jeux pour quel item ?
+function gameTypesFor(kid, it, mode) {
+  const g = isGrand(kid);
+  const single = /^[a-z]{2,7}$/.test(it.en);
+  if (it.kind === "sentence") return g ? ["listenPick", "sentence", "sentence", "trueFalse", "readPick"] : ["listenPick", "listenPick", "trueFalse"];
+  if (it.kind === "phonics") { const t = mode === "test" ? ["firstSound", "readPick", "spell"] : ["firstSound", "firstSound", "spell", "readPick", "listenPick", "picWord"]; return single ? t : t.filter((x) => x !== "spell"); }
+  const t = ["listenPick", "listenPick", "trueFalse"];
+  if (g) { t.push("readPick", "picWord"); if (single && !it.frCard) t.push("spell"); }
+  if (mode === "test") return t.filter((x) => x !== "trueFalse");
+  return t;
+}
+
+const INSTR = {
+  listenPick: ["Écoute et touche la bonne image.", "Écoute et touche la bonne image."],
+  trueFalse: ["C'est bien ça ? Oui ou non ?", "C'est bien ça ? Oui ou non ?"],
+  readPick: ["Lis le mot. Touche la bonne image.", "Lis le mot et touche la bonne image."],
+  picWord: ["Quel mot va avec l'image ?", "Quel mot va avec l'image ?"],
+  spell: ["Écris le mot avec les lettres.", "Écris le mot avec les lettres."],
+  firstSound: ["Par quelle lettre commence le mot ?", "Par quelle lettre commence ce mot ?"],
+  sentence: ["Écoute et place les mots dans l'ordre.", "Écoute, puis place les mots dans l'ordre."],
+  memory: ["Trouve les paires !", "Trouve les paires !"],
+  bubbles: ["Éclate la bonne bulle !", "Écoute, et éclate la bonne bulle !"],
+  intro: ["Nouveau mot ! Écoute et répète.", "Nouveau mot ! Écoute, et répète à voix haute."],
+};
+
+// ---------- construction de la séance du jour ----------
+function buildSession(kid) {
+  const today = dayKey();
+  const u = curUnit(kid);
+  const steps = [];
+  // 1) révision espacée (mots d'avant qui reviennent "juste à temps")
+  const due = Object.entries(kid.srs).filter(([id, s]) => ITEM_BY_ID[id] && s.d <= today && (!u || ITEM_BY_ID[id].unit !== u.id))
+    .sort((a, b) => (a[1].d < b[1].d ? -1 : 1)).slice(0, isGrand(kid) ? 7 : 5).map(([id]) => ITEM_BY_ID[id]);
+  shuffle(due).forEach((it) => steps.push({ type: pick(gameTypesFor(kid, it, "review")), item: it, phase: "review" }));
+  if (!u) { // tout le parcours terminé : révision + jeux
+    const known = Object.keys(kid.intro).map((id) => ITEM_BY_ID[id]).filter(Boolean);
+    shuffle(known).slice(0, 10).forEach((it) => steps.push({ type: pick(gameTypesFor(kid, it, "review")), item: it, phase: "review" }));
+    if (known.length >= 4) steps.push({ type: "bubbles", items: shuffle(known).slice(0, 6), phase: "game" });
+    return { steps, unit: null, test: false };
+  }
+  const notIntro = u.items.filter((it) => !kid.intro[it.id]);
+  const fresh = notIntro.slice(0, kid.newPerDay);
+  const isTestDay = notIntro.length === 0;
+  // 2) nouveaux mots (petite dose)
+  fresh.forEach((it) => steps.push({ type: "intro", item: it, phase: "new" }));
+  // 3) pratique sur l'unité (mots déjà vus + nouveaux, nouveaux pondérés)
+  const seen = u.items.filter((it) => kid.intro[it.id]);
+  const practicePool = fresh.concat(fresh, seen);
+  const nPractice = isTestDay ? 6 : (isGrand(kid) ? 10 : 8);
+  const practice = [];
+  let last = null;
+  for (let i = 0; i < nPractice && practicePool.length; i++) {
+    let it = pick(practicePool); let guard = 0;
+    while (last && it.id === last.id && guard++ < 5) it = pick(practicePool);
+    last = it;
+    practice.push({ type: pick(gameTypesFor(kid, it, "practice")), item: it, phase: "practice" });
+  }
+  const gamePool = seen.concat(fresh);
+  if (gamePool.length >= 3) practice.splice(Math.min(4, practice.length), 0, { type: pick(["memory", "bubbles"]), items: shuffle(gamePool).slice(0, isGrand(kid) ? 4 : 3), phase: "game" });
+  steps.push(...practice);
+  // 4) jour de test : quand tous les mots de l'unité ont été présentés
+  if (isTestDay) {
+    const tItems = shuffle(u.items);
+    while (tItems.length < 10) tItems.push(pick(u.items));
+    tItems.slice(0, 10).forEach((it) => steps.push({ type: pick(gameTypesFor(kid, it, "test")), item: it, phase: "test" }));
+  }
+  return { steps, unit: u, test: isTestDay };
+}
+
+// ---------- SRS ----------
+function srsResult(kid, it, correct) {
+  const today = dayKey();
+  const s = kid.srs[it.id] || { b: 0, d: today };
+  s.b = correct ? Math.min(s.b + 1, INTERVALS.length - 1) : 1;
+  s.d = addDays(today, correct ? INTERVALS[s.b] : 1);
+  kid.srs[it.id] = s;
+}
+
+// ---------- rendu ----------
+let view = { name: "home" };
+function render() {
+  window.scrollTo(0, 0);
+  if (!state.kids.length) return renderSetup();
+  if (view.name === "home") return renderHome();
+  if (view.name === "map") return renderMap();
+  if (view.name === "parents") return renderParents();
+  if (view.name === "arcade") return renderArcade();
+}
+function kidById(id) { return state.kids.find((k) => k.id === id); }
+function doneToday(kid) { return !!kid.sessions[dayKey()] && kid.extra !== dayKey(); }
+
+function topBar(kid, extra = "") {
+  return `<div class="bar">
+    <button class="iconbtn" data-act="home" aria-label="Changer d'enfant">🏠</button>
+    <div class="who"><span class="avatar">${kid.avatar}</span>${esc(kid.name)}</div>
+    <div class="spacer"></div>
+    <span class="pill" title="Jours de suite">🔥 ${kid.streak || 0}</span>
+    <span class="pill" title="Autocollants">${kid.stickers.length ? kid.stickers[kid.stickers.length - 1] : "⭐"} ${kid.stickers.length}</span>
+    ${extra}
+  </div>`;
+}
+
+function renderSetup() {
+  const draft = view.draft || (view.draft = [
+    { name: "Santiago", avatar: "🧒", track: "grand" },
+    { name: "Luca", avatar: "👦", track: "petit" },
+  ]);
+  app.innerHTML = `
+  <div class="hello"><h1>Petits Pas English</h1><p>Un petit pas d'anglais chaque jour. On crée un profil pour chaque enfant.</p></div>
+  <div class="kids" id="drafts">${draft.map((d, i) => `
+    <div class="panel">
+      <h3>Enfant ${i + 1}</h3>
+      <label class="field">Prénom<input id="dn${i}" value="${esc(d.name)}" placeholder="${i ? "ex. Léo" : "ex. Emma"}" autocomplete="off"></label>
+      <div class="field">Avatar<div class="avpick">${AVATARS.map((a) => `<button data-av="${i}" data-a="${a}" class="${a === d.avatar ? "sel" : ""}" aria-label="avatar ${a}">${a}</button>`).join("")}</div></div>
+      <label class="field">Parcours
+        <select id="dt${i}">
+          <option value="petit" ${d.track === "petit" ? "selected" : ""}>Petit explorateur (4–6 ans) : écouter et regarder</option>
+          <option value="grand" ${d.track === "grand" ? "selected" : ""}>Grand explorateur (6–9 ans) : écouter, lire, écrire</option>
+        </select></label>
+      ${draft.length > 1 ? `<button class="linkbtn" data-rm="${i}">Retirer ce profil</button>` : ""}
+    </div>`).join("")}
+  </div>
+  <div class="row" style="margin-top:16px;justify-content:center">
+    <button class="btn ghost small" id="addd">+ Ajouter un enfant</button>
+    <button class="btn" id="go">C'est parti ! ➜</button>
+  </div>
+  <p class="note" style="text-align:center;margin-top:16px">Les consignes sont lues en français et les mots en anglais. Montez le son de l'appareil.</p>`;
+  const sync = () => draft.forEach((d, i) => { d.name = $("#dn" + i).value; d.track = $("#dt" + i).value; });
+  app.querySelectorAll("[data-av]").forEach((b) => b.onclick = () => { sync(); draft[+b.dataset.av].avatar = b.dataset.a; renderSetup(); });
+  app.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { sync(); draft.splice(+b.dataset.rm, 1); renderSetup(); });
+  $("#addd").onclick = () => { sync(); draft.push({ name: "", avatar: pick(AVATARS), track: "petit" }); renderSetup(); };
+  $("#go").onclick = () => {
+    sync();
+    state.kids = draft.map((d, i) => newKid(d.name.trim() || "Explorateur " + (i + 1), d.avatar, d.track));
+    view = { name: "home" }; Store.save(); render();
+  };
+}
+
+function renderHome() {
+  app.innerHTML = `
+  <div class="hello center"><h1>Qui apprend aujourd'hui ?</h1><p>Touche ton nom pour commencer.</p></div>
+  <div class="kids">${state.kids.map((k) => {
+    const u = curUnit(k);
+    return `<button class="kidcard" data-kid="${k.id}">
+      <span class="big">${k.avatar}</span><b>${esc(k.name)}</b>
+      <small>${u ? "Île " + u.isl + " · " + esc(u.t) : "Parcours terminé ! 🏆"}</small>
+      <span class="status ${doneToday(k) ? "" : "todo"}">${doneToday(k) ? "✔ Séance du jour faite" : "★ Séance du jour à faire"}</span>
+    </button>`; }).join("")}
+  </div>
+  <div class="foot">${window.GEOQUIZ ? `<a class="linkbtn" href="index.html">← GeoQuiz</a>` : ""}<button class="linkbtn" id="par">Espace parents</button></div>`;
+  app.querySelectorAll("[data-kid]").forEach((b) => b.onclick = () => { view = { name: "map", kid: b.dataset.kid }; render(); Voice.say("Hello " + kidById(b.dataset.kid).name + "!", "en"); });
+  $("#par").onclick = () => gate(() => { view = { name: "parents" }; render(); });
+}
+
+function renderMap() {
+  const kid = kidById(view.kid); if (!kid) { view = { name: "home" }; return render(); }
+  const units = trackUnits(kid); const u = curUnit(kid); const done = doneToday(kid);
+  let todayBox;
+  if (!u && !done) todayBox = `<div class="txt"><h2>Tu as fini toutes les îles ! 🏆</h2><p>Chaque jour, une révision pour ne rien oublier.</p></div><button class="btn" id="start">Révision ➜</button>`;
+  else if (done) todayBox = `<div class="txt"><h2>Bravo, c'est fait pour aujourd'hui !</h2><p>La prochaine leçon s'ouvre demain. Tu peux jouer avec les mots que tu connais déjà.</p></div><button class="btn blue" id="arc">🎈 Jeux bonus</button>`;
+  else {
+    const left = u.items.filter((it) => !kid.intro[it.id]).length;
+    todayBox = `<div class="txt"><h2>Séance du jour</h2><p>${esc(u.t)} · ${left ? Math.min(left, kid.newPerDay) + " nouveaux mots" : "Jour du petit test ⭐"}</p></div><button class="btn" id="start">Commencer ➜</button>`;
+  }
+  let html = topBar(kid) + `<div class="today">${todayBox}</div>`;
+  ISLANDS.forEach((isl) => {
+    const us = units.map((x, i) => [x, i]).filter(([x]) => x.isl === isl.n);
+    if (!us.length) return;
+    html += `<section class="island" style="background:${isl.sea}33"><h3>${esc(isl.name)} <span>Île ${isl.n}</span></h3><div class="path">`;
+    us.forEach(([x, i], j) => {
+      const cls = i < kid.unit ? "done" : i === kid.unit ? "current" : "locked";
+      const off = [0, 60, 0, -60][j % 4];
+      if (j) html += `<i class="dots" style="transform:translateX(${([0, 60, 0, -60][(j - 1) % 4] + off) / 2}px)"></i>`;
+      html += `<div style="transform:translateX(${off}px)"><div class="stone ${cls}">${i < kid.unit ? "⭐" : x.icon}<span class="lbl ${off > 0 ? "l" : "r"}">${esc(x.t)}</span></div></div>`;
+    });
+    html += `</div></section>`;
+  });
+  app.innerHTML = html;
+  bindBar();
+  $("#start") && ($("#start").onclick = () => startSession(kid));
+  $("#arc") && ($("#arc").onclick = () => { view = { name: "arcade", kid: kid.id }; render(); });
+}
+function bindBar() { const h = app.querySelector('[data-act="home"]'); if (h) h.onclick = () => { speechSynthesis?.cancel?.(); view = { name: "home" }; render(); }; }
+
+// ---------- séance ----------
+let S = null;
+async function startSession(kid) {
+  const plan = buildSession(kid);
+  S = { kid, plan, i: 0, firstTry: [], t0: Date.now(), testRight: 0, testTotal: 0, newWords: plan.steps.filter((s) => s.phase === "new").length };
+  nextStep();
+}
+
+function sessionFrame(step, inner) {
+  const n = S.plan.steps.length;
+  const tag = step.phase === "test" ? `<span class="tag test">Petit test ⭐</span>` : step.phase === "review" ? `<span class="tag review">Révision</span>` : step.phase === "new" ? `<span class="tag">Nouveau mot</span>` : step.phase === "game" ? `<span class="tag">Jeu</span>` : `<span class="tag">Pratique</span>`;
+  return `<div class="bar"><button class="iconbtn" id="quit" aria-label="Arrêter">✕</button><div class="progress"><i style="width:${(S.i / n) * 100}%"></i></div><span class="pill">${S.i + 1}/${n}</span></div>
+  <div class="stage">${tag}${inner}</div>`;
+}
+
+function nextStep() {
+  if (S.i >= S.plan.steps.length) return finishSession();
+  const step = S.plan.steps[S.i];
+  const fn = GAMES[step.type];
+  fn(step).then((res) => {
+    if (step.item && step.type !== "intro") {
+      if (step.phase !== "test") srsResult(S.kid, step.item, res);
+      S.firstTry.push(res);
+      if (step.phase === "test") { S.testTotal++; if (res) S.testRight++; }
+    }
+    if (step.type === "intro") { S.kid.intro[step.item.id] = true; srsResult(S.kid, step.item, true); S.kid.srs[step.item.id].b = 0; S.kid.srs[step.item.id].d = addDays(dayKey(), 1); }
+    S.i++; Store.save(); nextStep();
+  });
+  const q = $("#quit"); if (q) q.onclick = confirmQuit;
+}
+
+function confirmQuit() {
+  const o = document.createElement("div"); o.className = "overlay";
+  o.innerHTML = `<div class="box"><div style="font-size:3rem">🐢</div><h2>Arrêter la séance ?</h2><p class="note">Pour gagner l'étoile du jour, il faut finir la séance.</p><div class="row" style="justify-content:center"><button class="btn small" id="stay">Continuer</button><button class="btn ghost small" id="leave">Arrêter</button></div></div>`;
+  document.body.appendChild(o);
+  $("#stay", o).onclick = () => o.remove();
+  $("#leave", o).onclick = () => { o.remove(); speechSynthesis?.cancel?.(); S = null; view = { name: "map", kid: view.kid }; render(); };
+}
+
+// feedback commun
+function feedback(ok, it, extraMsg) {
+  return new Promise((res) => {
+    const f = document.createElement("div"); f.className = "feedback";
+    const praise = pick(["Great job!", "Super!", "Awesome!", "Well done!", "Yes!", "You got it!"]);
+    f.innerHTML = ok
+      ? `<div class="inner ok"><span style="font-size:2rem">🎉</span><div class="msg">${praise}</div><button class="btn small" id="fbn">➜</button></div>`
+      : `<div class="inner no"><span style="font-size:2rem">💡</span><div class="msg">${it ? esc(it.en) : "Oups !"}<small>${it ? esc(it.fr) + " · " : ""}${extraMsg || "On réessaiera bientôt."}</small></div><button class="btn coral small" id="fbn">➜</button></div>`;
+    document.body.appendChild(f);
+    if (ok) { sfx.ok(); Voice.say(praise, "en"); } else { sfx.no(); if (it) setTimeout(() => Voice.say(it.en, "en"), 300); }
+    const go = () => { f.remove(); res(); };
+    $("#fbn", f).onclick = go;
+    if (ok) setTimeout(() => { if (f.isConnected) go(); }, 1300);
+  });
+}
+
+function speakBtn(text) { return `<button class="speak" data-say="${esc(text)}" aria-label="Écouter">🔊</button><button class="speak slow" data-slow="${esc(text)}" aria-label="Écouter lentement">🐢</button>`; }
+function bindSpeak() {
+  app.querySelectorAll("[data-say]").forEach((b) => b.onclick = () => Voice.say(b.dataset.say, "en"));
+  app.querySelectorAll("[data-slow]").forEach((b) => b.onclick = () => Voice.say(b.dataset.slow, "en", 0.55));
+}
+const instr = (type) => INSTR[type][isGrand(S.kid) ? 1 : 0];
+async function intro(type, thenSay) {
+  if (S.lastInstr !== type) { await Voice.say(instr(type), "fr"); S.lastInstr = type; }
+  if (thenSay) await Voice.say(thenSay, "en");
+}
+
+// ---------- JEUX ----------
+const GAMES = {
+  // carte de présentation d'un nouveau mot
+  intro(step) {
+    const it = step.item, g = isGrand(S.kid);
+    return new Promise((res) => {
+      let word = esc(it.en);
+      if (it.letter && g) { const L = it.letter.length; word = `<span class="first">${esc(it.en.slice(0, L))}</span>${esc(it.en.slice(L))}`; }
+      app.innerHTML = sessionFrame(step, `
+        <div class="hero">
+          ${it.letter ? `<div class="letter">${esc(it.letter.toUpperCase())} ${esc(it.letter)}</div>` : ""}
+          ${pictureHTML(it, "huge")}
+          <div class="en">${word}</div>
+          <div class="fr">en français : ${esc(it.fr)}</div>
+          <div class="row" style="justify-content:center">${speakBtn(it.en)}</div>
+        </div>
+        <p class="note" style="text-align:center">🗣️ Répète à voix haute, deux fois !</p>
+        <div class="row" style="justify-content:center"><button class="btn" id="nx">Je l'ai dit ! ➜</button></div>`);
+      bindSpeak(); $("#quit").onclick = confirmQuit;
+      $("#nx").onclick = () => { sfx.pop(); res(true); };
+      (async () => {
+        await intro("intro");
+        if (it.letter) await Voice.say(it.letter.length === 1 ? it.letter : it.letter.toUpperCase(), "en", 0.6);
+        await Voice.say(it.en, "en"); await sleep(500); await Voice.say(it.en, "en", 0.6);
+      })();
+    });
+  },
+
+  // écoute → touche l'image
+  listenPick(step) {
+    const it = step.item, n = isGrand(S.kid) ? 3 : 2;
+    const opts = shuffle([it, ...distractors(it, n)]);
+    return choiceGame(step, opts, it, {
+      head: `<div class="prompt">${speakBtn(it.en)}<h2>${step.phase === "test" ? "Écoute bien…" : "Écoute et touche"}</h2></div>`,
+      cell: (o) => pictureHTML(o), three: opts.length === 3, wordCells: false,
+      onStart: () => intro("listenPick", it.en),
+    });
+  },
+  // lis le mot → touche l'image
+  readPick(step) {
+    const it = step.item;
+    const opts = shuffle([it, ...distractors(it, 3)]);
+    return choiceGame(step, opts, it, {
+      head: `<div class="hero" style="padding:14px"><div class="en">${esc(it.en)}</div></div>`,
+      cell: (o) => pictureHTML(o), onStart: () => intro("readPick"), sayAfter: true,
+    });
+  },
+  // image → touche le mot
+  picWord(step) {
+    const it = step.item;
+    const opts = shuffle([it, ...distractors(it, 3)]);
+    return choiceGame(step, opts, it, {
+      head: `<div class="hero" style="padding:14px">${pictureHTML(it, "huge")}</div>`,
+      cell: (o) => esc(o.en), wordCells: true, onStart: () => intro("picWord"), sayAfter: true,
+    });
+  },
+  // première lettre
+  firstSound(step) {
+    const it = step.item;
+    const L = (it.letter || it.en[0]).toLowerCase();
+    const pool = (L.length === 2 ? ["sh", "ch", "th", "wh"] : "abcdefghijklmnopqrstuvwyz".split("")).filter((x) => x !== L);
+    const opts = shuffle([L, ...shuffle(pool).slice(0, 2)]).map((x) => ({ en: x, fr: "", id: x }));
+    const target = opts.find((o) => o.en === L);
+    return choiceGame(step, opts, target, {
+      head: `<div class="prompt">${speakBtn(it.en)}<h2>Le mot commence par…</h2></div><div class="hero" style="padding:12px">${pictureHTML(it)}</div>`,
+      cell: (o) => `<span style="font-size:2.6rem">${esc(o.en)}</span>`, wordCells: true, three: true,
+      onStart: () => intro("firstSound", it.en), feedbackItem: it,
+    });
+  },
+  // vrai ou faux
+  trueFalse(step) {
+    const it = step.item;
+    const truth = Math.random() < 0.5;
+    const shown = truth ? it : distractors(it, 1)[0];
+    return new Promise((res) => {
+      app.innerHTML = sessionFrame(step, `
+        <div class="prompt">${speakBtn(it.en)}<h2>C'est bien ça ?</h2></div>
+        <div class="hero">${pictureHTML(shown, "huge")}</div>
+        <div class="yn"><button class="yes" id="y" aria-label="Oui">✔</button><button class="no" id="n" aria-label="Non">✘</button></div>`);
+      bindSpeak(); $("#quit").onclick = confirmQuit;
+      intro("trueFalse", it.en);
+      const answer = async (yes) => {
+        $("#y").disabled = $("#n").disabled = true;
+        const ok = yes === truth;
+        await feedback(ok, it, truth ? "C'était bien ça !" : "Ce n'était pas la bonne image.");
+        res(ok);
+      };
+      $("#y").onclick = () => answer(true); $("#n").onclick = () => answer(false);
+    });
+  },
+  // épeler avec des tuiles
+  spell(step) {
+    const it = step.item; const word = it.en.toLowerCase();
+    const extras = shuffle("abcdefghilmnoprstu".split("").filter((c) => !word.includes(c))).slice(0, word.length > 4 ? 2 : 1);
+    const tiles = shuffle(word.split("").concat(extras));
+    return new Promise((res) => {
+      let pos = 0, errors = 0;
+      app.innerHTML = sessionFrame(step, `
+        <div class="prompt">${speakBtn(it.en)}<h2>Écris le mot</h2></div>
+        <div class="hero" style="padding:12px">${pictureHTML(it)}</div>
+        <div class="slots">${word.split("").map((_, i) => `<div class="slot" id="s${i}"></div>`).join("")}</div>
+        <div class="tiles">${tiles.map((c, i) => `<button class="tile" data-t="${i}">${esc(c)}</button>`).join("")}</div>`);
+      bindSpeak(); $("#quit").onclick = confirmQuit;
+      intro("spell", it.en);
+      app.querySelectorAll("[data-t]").forEach((b) => b.onclick = async () => {
+        const c = tiles[+b.dataset.t];
+        if (c === word[pos]) {
+          sfx.pop(); b.classList.add("used"); const s = $("#s" + pos); s.textContent = c; s.classList.add("filled"); pos++;
+          if (pos === word.length) { await sleep(250); Voice.say(it.en, "en"); await sleep(400); const ok = errors <= 1; await feedback(ok, it, "Bien écrit, mais avec quelques essais."); res(ok); }
+        } else {
+          errors++; sfx.no(); b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad");
+          if (errors === 3) { const hint = app.querySelectorAll("[data-t]"); hint.forEach((h) => { if (!h.classList.contains("used") && tiles[+h.dataset.t] === word[pos]) h.style.borderColor = "var(--gold)"; }); }
+        }
+      });
+    });
+  },
+  // phrase dans l'ordre
+  sentence(step) {
+    const it = step.item; const words = it.en.split(" ");
+    const tiles = shuffle(words.map((w, i) => ({ w, i })));
+    return new Promise((res) => {
+      let pos = 0, errors = 0;
+      app.innerHTML = sessionFrame(step, `
+        <div class="prompt">${speakBtn(it.en)}<h2>Place les mots</h2></div>
+        <div class="hero" style="padding:12px">${pictureHTML(it)}<div class="fr">${esc(it.fr)}</div></div>
+        <div class="slots">${words.map((_, i) => `<div class="slot" id="s${i}" style="font-size:1.3rem"></div>`).join("")}</div>
+        <div class="tiles">${tiles.map((t, k) => `<button class="tile wordtile" data-k="${k}">${esc(t.w)}</button>`).join("")}</div>`);
+      bindSpeak(); $("#quit").onclick = confirmQuit;
+      intro("sentence", it.en);
+      app.querySelectorAll("[data-k]").forEach((b) => b.onclick = async () => {
+        const t = tiles[+b.dataset.k];
+        if (t.w === words[pos]) {
+          sfx.pop(); Voice.say(t.w, "en"); b.classList.add("used"); const s = $("#s" + pos); s.textContent = t.w; s.classList.add("filled"); pos++;
+          if (pos === words.length) { await sleep(500); await Voice.say(it.en, "en"); const ok = errors <= 1; await feedback(ok, it, "Bonne phrase, avec quelques essais."); res(ok); }
+        } else { errors++; sfx.no(); b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); }
+      });
+    });
+  },
+  // memory
+  memory(step) {
+    const g = isGrand(S.kid); const items = step.items;
+    const cards = shuffle(items.flatMap((it) => [{ it, face: "pic" }, { it, face: g ? "word" : "pic" }]));
+    return new Promise((res) => {
+      app.innerHTML = sessionFrame(step, `
+        <div class="prompt"><h2>Trouve les paires !</h2></div>
+        <div class="memory ${cards.length <= 6 ? "c3" : ""}">${cards.map((c, i) => `<button class="mcard" data-m="${i}" aria-label="carte">?</button>`).join("")}</div>`);
+      $("#quit").onclick = confirmQuit; intro("memory");
+      let open = [], found = 0, lock = false;
+      app.querySelectorAll("[data-m]").forEach((b) => b.onclick = async () => {
+        const i = +b.dataset.m; const c = cards[i];
+        if (lock || b.classList.contains("open") || b.classList.contains("found")) return;
+        b.classList.add("open"); b.innerHTML = c.face === "pic" ? pictureHTML(c.it) : `<span class="w">${esc(c.it.en)}</span>`;
+        Voice.say(c.it.en, "en"); open.push([b, c]);
+        if (open.length === 2) {
+          lock = true; const [[b1, c1], [b2, c2]] = open;
+          await sleep(800);
+          if (c1.it.id === c2.it.id) { b1.classList.add("found"); b2.classList.add("found"); sfx.ok(); found++; }
+          else { [b1, b2].forEach((x) => { x.classList.remove("open"); x.textContent = "?"; }); }
+          open = []; lock = false;
+          if (found === items.length) { sfx.win(); await Voice.say("Great memory!", "en"); await sleep(400); res(true); }
+        }
+      });
+    });
+  },
+  // bulles
+  bubbles(step) {
+    const items = step.items; const rounds = Math.min(3, items.length);
+    const targets = shuffle(items).slice(0, rounds);
+    return new Promise(async (res) => {
+      for (let r = 0; r < rounds; r++) {
+        const t = targets[r];
+        const opts = shuffle([t, ...shuffle(items.filter((x) => x.id !== t.id)).slice(0, 3)]);
+        await new Promise((done) => {
+          app.innerHTML = sessionFrame(step, `
+            <div class="prompt">${speakBtn(t.en)}<h2>Éclate : bulle ${r + 1}/${rounds}</h2></div>
+            <div class="pond" id="pond"></div>`);
+          bindSpeak(); $("#quit").onclick = confirmQuit;
+          const pond = $("#pond"); const W = pond.clientWidth;
+          opts.forEach((o, k) => {
+            const b = document.createElement("button"); b.className = "bubble"; b.innerHTML = pictureHTML(o);
+            const lane = (W - 110) / Math.max(1, opts.length - 1);
+            b.style.left = Math.max(4, Math.round(k * lane)) + "px";
+            if (REDUCED) { b.style.top = (40 + (k % 2) * 140) + "px"; }
+            else { b.style.bottom = "-110px"; b.style.animationDuration = (7 + rnd(4)) + "s"; b.style.animationDelay = -(rnd(30) / 10) + "s"; }
+            b.onclick = () => {
+              if (o.id === t.id) { b.classList.add("pop"); sfx.pop(); setTimeout(() => { sfx.ok(); Voice.say(t.en, "en"); }, 120); setTimeout(done, 900); }
+              else { b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); sfx.no(); Voice.say(t.en, "en"); }
+            };
+            pond.appendChild(b);
+          });
+          intro("bubbles", t.en);
+        });
+      }
+      res(true);
+    });
+  },
+};
+
+// moteur de choix multiple
+function choiceGame(step, opts, target, cfg) {
+  return new Promise((res) => {
+    app.innerHTML = sessionFrame(step, `${cfg.head}
+      <div class="choices ${cfg.three ? "three" : ""}">${opts.map((o, i) => `<button class="choice ${cfg.wordCells ? "word" : ""}" data-c="${i}">${cfg.cell(o)}</button>`).join("")}</div>`);
+    bindSpeak(); $("#quit").onclick = confirmQuit;
+    cfg.onStart && cfg.onStart();
+    let answered = false;
+    app.querySelectorAll("[data-c]").forEach((b) => b.onclick = async () => {
+      if (answered) return; answered = true;
+      const o = opts[+b.dataset.c]; const ok = o === target;
+      app.querySelectorAll("[data-c]").forEach((x) => { const oo = opts[+x.dataset.c]; if (oo === target) x.classList.add("ok"); else if (x !== b) x.classList.add("dim"); });
+      if (!ok) b.classList.add("bad");
+      const fbItem = cfg.feedbackItem || (target.fr != null && target.en ? target : null);
+      if (cfg.sayAfter && ok) Voice.say(target.en, "en");
+      await feedback(ok, fbItem && fbItem.unit ? fbItem : null, step.phase === "test" ? "On le reverra demain." : "On réessaiera bientôt.");
+      res(ok);
+    });
+  });
+}
+
+// ---------- fin de séance ----------
+function finishSession() {
+  const kid = S.kid; const today = dayKey();
+  const right = S.firstTry.filter(Boolean).length, total = S.firstTry.length || 1;
+  const acc = Math.round((right / total) * 100);
+  const stars = acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
+  // série de jours
+  if (kid.lastDay !== today) { kid.streak = kid.lastDay === addDays(today, -1) ? (kid.streak || 0) + 1 : 1; kid.lastDay = today; }
+  const prev = kid.sessions[today];
+  kid.sessions[today] = { stars: Math.max(stars, prev?.stars || 0), acc, min: Math.max(1, Math.round((Date.now() - S.t0) / 60000)), n: (prev?.n || 0) + 1 };
+  if (kid.extra === today) kid.extra = null;
+  // test de maîtrise
+  let testMsg = "", passed = false, sticker = null;
+  const u = S.plan.unit;
+  if (S.plan.test && u) {
+    const score = Math.round((S.testRight / S.testTotal) * 100);
+    (kid.scores[u.id] = kid.scores[u.id] || []).push({ d: today, s: score });
+    if (score >= kid.pass) {
+      passed = true; kid.unit++; sticker = STICKERS[kid.stickers.length % STICKERS.length]; kid.stickers.push(sticker);
+      testMsg = `Test réussi : ${S.testRight}/${S.testTotal} ! Tu gagnes un autocollant, et une nouvelle leçon t'attend demain.`;
+    } else testMsg = `Test : ${S.testRight}/${S.testTotal}. Pour avancer, il faut ${Math.ceil(kid.pass / 10)}/10. Demain on pratique encore, et on réessaie !`;
+  }
+  Store.save();
+  const unitsTotal = trackUnits(kid).length;
+  app.innerHTML = `<div class="done center">
+    <div class="trophy">${passed ? sticker : stars === 3 ? "🏆" : stars === 2 ? "🎉" : "🌱"}</div>
+    <h1>${passed ? "Nouvelle étape !" : "Séance terminée !"}</h1>
+    <div class="starsrow" aria-label="${stars} étoiles">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+    ${testMsg ? `<p style="max-width:460px">${esc(testMsg)}</p>` : ""}
+    <div class="stat3"><div><b>${S.newWords}</b><small>nouveaux mots</small></div><div><b>${acc}%</b><small>bonnes réponses</small></div><div><b>🔥 ${kid.streak}</b><small>jours de suite</small></div></div>
+    <p class="note">Leçon ${Math.min(kid.unit + 1, unitsTotal)} sur ${unitsTotal} · Reviens demain pour la suite !</p>
+    <div class="album">${kid.stickers.map((s) => `<span>${s}</span>`).join("")}${Array.from({ length: Math.max(0, 6 - kid.stickers.length) }, () => `<span class="empty">?</span>`).join("")}</div>
+    <div class="row" style="justify-content:center"><button class="btn" id="back">Retour à la carte</button></div>
+  </div>`;
+  sfx.win();
+  Voice.say(passed ? "Amazing! You did it!" : "Good job! See you tomorrow!", "en").then(() => Voice.say(passed ? "Bravo ! Nouvelle étape débloquée pour demain." : "Bravo ! À demain pour la suite.", "fr"));
+  $("#back").onclick = () => { S = null; view = { name: "map", kid: kid.id }; render(); };
+}
+
+// ---------- jeux bonus (seulement les mots déjà appris, illimités) ----------
+function renderArcade() {
+  const kid = kidById(view.kid);
+  const known = Object.keys(kid.intro).map((id) => ITEM_BY_ID[id]).filter((x) => x && x.kind !== "sentence");
+  app.innerHTML = topBar(kid) + `<div class="center" style="padding-top:10px"><h1 style="font-size:2rem;color:var(--sea-deep)">Jeux bonus</h1>
+    <p class="note">Seulement avec les ${known.length} mots que ${esc(kid.name)} connaît déjà. Les nouvelles leçons s'ouvrent demain.</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn blue" id="g1" ${known.length < 3 ? "disabled" : ""}>🃏 Memory</button>
+      <button class="btn blue" id="g2" ${known.length < 4 ? "disabled" : ""}>🫧 Bulles</button>
+      <button class="btn ghost" id="bk">Carte</button>
+    </div>${known.length < 3 ? `<p class="note">Fais quelques séances pour débloquer les jeux.</p>` : ""}</div>`;
+  bindBar();
+  const play = async (type) => {
+    S = { kid, plan: { steps: [{}] }, i: 0, firstTry: [], t0: Date.now() };
+    const step = { type, items: shuffle(known).slice(0, isGrand(kid) ? 4 : 3), phase: "game" };
+    if (type === "bubbles") step.items = shuffle(known).slice(0, 6);
+    await GAMES[type](step); S = null; renderArcade();
+  };
+  $("#g1").onclick = () => play("memory"); $("#g2").onclick = () => play("bubbles");
+  $("#bk").onclick = () => { view = { name: "map", kid: kid.id }; render(); };
+}
+
+// ---------- espace parents ----------
+function gate(ok) {
+  const a = 3 + rnd(7), b = 3 + rnd(7);
+  const o = document.createElement("div"); o.className = "overlay";
+  o.innerHTML = `<div class="box"><h2>Espace parents</h2><p class="note">Pour les grands : combien font ${a} × ${b} ?</p>
+    <input id="gate" inputmode="numeric" autocomplete="off" style="font:inherit;font-size:1.4rem;text-align:center;padding:10px;border-radius:12px;border:2px solid var(--line)">
+    <p class="note" id="gmsg"></p>
+    <div class="row" style="justify-content:center"><button class="btn small" id="gok">Entrer</button><button class="btn ghost small" id="gno">Annuler</button></div></div>`;
+  document.body.appendChild(o); $("#gate", o).focus();
+  const check = () => { if (+$("#gate", o).value === a * b) { o.remove(); ok(); } else { $("#gmsg", o).textContent = "Ce n'est pas la bonne réponse."; } };
+  $("#gok", o).onclick = check; $("#gate", o).onkeydown = (e) => { if (e.key === "Enter") check(); };
+  $("#gno", o).onclick = () => o.remove();
+}
+
+function renderParents() {
+  const today = dayKey();
+  const days = Array.from({ length: 21 }, (_, i) => addDays(today, i - 20));
+  app.innerHTML = `<div class="bar"><button class="iconbtn" data-act="home" aria-label="Retour">🏠</button><h2 style="font-size:1.5rem">Espace parents</h2></div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+  <div class="panel"><h3>Comment ça marche</h3>
+    <p class="note">Comme chez Kumon : <b>une séance par jour</b> d'environ 10 à 15 minutes, en petits pas. Chaque leçon présente quelques mots par jour (révision, nouveaux mots, pratique, jeu). Quand tous les mots sont vus, l'enfant passe un <b>petit test de 10 questions</b>. Il avance seulement s'il atteint le seuil de maîtrise, sinon il pratique encore le lendemain avec des exercices différents. Les mots appris reviennent en <b>révision espacée</b> (1, 2, 4, 7, 14 et 30 jours) pour ne pas les oublier. Après la séance, seuls les jeux bonus restent ouverts, avec les mots déjà appris.</p>
+    <label class="row note" style="gap:8px"><input type="checkbox" id="vfr" ${state.voiceFr ? "checked" : ""}> Lire les consignes en français à voix haute</label>
+  </div>
+  ${state.kids.map((k) => {
+    const units = trackUnits(k); const u = curUnit(k);
+    const words = Object.keys(k.intro).length; const mastered = Object.values(k.srs).filter((s) => s.b >= 3).length;
+    return `<div class="panel" data-kp="${k.id}">
+      <div class="row"><span class="avatar">${k.avatar}</span><h2 style="flex:1">${esc(k.name)}</h2><span class="pill">🔥 ${k.streak}</span></div>
+      <div class="stat3" style="max-width:none"><div><b>${words}</b><small>mots vus</small></div><div><b>${mastered}</b><small>mots solides</small></div><div><b>${Math.min(k.unit, units.length)}/${units.length}</b><small>leçons réussies</small></div></div>
+      <div class="field">21 derniers jours<div class="cal">${days.map((d) => `<i class="${k.sessions[d] ? "on" : ""}" title="${d}">${k.sessions[d] ? "★" : ""}</i>`).join("")}</div></div>
+      <div class="grid2">
+        <label class="field">Prénom<input data-f="name" value="${esc(k.name)}"></label>
+        <label class="field">Parcours<select data-f="track"><option value="petit" ${k.track === "petit" ? "selected" : ""}>Petit (écouter, regarder)</option><option value="grand" ${k.track === "grand" ? "selected" : ""}>Grand (+ lire, écrire, phonétique)</option></select></label>
+        <label class="field">Nouveaux mots par jour<select data-f="newPerDay">${[2, 3, 4, 5, 6].map((n) => `<option ${k.newPerDay === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+        <label class="field">Seuil pour avancer<select data-f="pass">${[80, 90, 100].map((n) => `<option value="${n}" ${k.pass === n ? "selected" : ""}>${n / 10}/10</option>`).join("")}</select></label>
+        <label class="field">Leçon actuelle<select data-f="unit">${units.map((x, i) => `<option value="${i}" ${i === k.unit ? "selected" : ""}>${i + 1}. Île ${x.isl} · ${esc(x.t)}</option>`).join("")}<option value="${units.length}" ${k.unit >= units.length ? "selected" : ""}>Tout terminé</option></select></label>
+      </div>
+      <div class="row">
+        <button class="btn small blue" data-x="extra" ${doneToday(k) ? "" : "disabled"}>Débloquer une séance de plus aujourd'hui</button>
+        <button class="btn small ghost" data-x="reset">Recommencer à zéro</button>
+        <button class="btn small ghost" data-x="del">Retirer ce profil</button>
+      </div>
+      <div class="tablewrap"><table><thead><tr><th>Leçon</th><th>Tests</th><th>Meilleur</th></tr></thead><tbody>
+        ${units.filter((x) => k.scores[x.id]).map((x) => `<tr><td>${esc(x.t)}</td><td class="num">${k.scores[x.id].map((s) => s.s + "%").join(" · ")}</td><td class="num">${Math.max(...k.scores[x.id].map((s) => s.s))}%</td></tr>`).join("") || `<tr><td colspan="3" class="note">Aucun test encore. Le premier arrive après quelques séances.</td></tr>`}
+      </tbody></table></div>
+    </div>`; }).join("")}
+  <div class="row" style="justify-content:center"><button class="btn ghost small" id="addk">+ Ajouter un enfant</button></div>
+  <p class="note" style="text-align:center">Progrès sauvegardés automatiquement sur cet appareil${Store.ref ? " et dans votre compte Claude (synchronisés entre appareils)" : ""}.</p>
+  </div>`;
+  bindBar();
+  $("#vfr").onchange = (e) => { state.voiceFr = e.target.checked; Store.save(); };
+  app.querySelectorAll("[data-kp]").forEach((p) => {
+    const k = kidById(p.dataset.kp);
+    p.querySelectorAll("[data-f]").forEach((f) => f.onchange = () => {
+      const key = f.dataset.f; let v = f.value;
+      if (["newPerDay", "pass", "unit"].includes(key)) v = +v;
+      if (key === "track") { const cur = curUnit(k); const order = cur ? UNITS.indexOf(cur) : Infinity; k.track = v; const tu = trackUnits(k); const idx = tu.findIndex((x) => UNITS.indexOf(x) >= order); k.unit = idx >= 0 ? idx : tu.length; }
+      else k[key] = v;
+      Store.save(); renderParents();
+    });
+    p.querySelectorAll("[data-x]").forEach((b) => b.onclick = () => {
+      const x = b.dataset.x;
+      if (x === "extra") { k.extra = dayKey(); Store.save(); renderParents(); return; }
+      confirmBox(x === "del" ? `Retirer le profil de ${k.name} ?` : `Recommencer ${k.name} à zéro ?`, "Tous ses progrès seront effacés.", () => {
+        if (x === "del") state.kids = state.kids.filter((z) => z !== k);
+        else Object.assign(k, newKid(k.name, k.avatar, k.track), { id: k.id });
+        Store.save(); render();
+      });
+    });
+  });
+  $("#addk").onclick = () => { state.kids.push(newKid("Nouvel explorateur", pick(AVATARS), "petit")); Store.save(); renderParents(); };
+}
+function confirmBox(title, msg, yes) {
+  const o = document.createElement("div"); o.className = "overlay";
+  o.innerHTML = `<div class="box"><h2>${esc(title)}</h2><p class="note">${esc(msg)}</p><div class="row" style="justify-content:center"><button class="btn coral small" id="cy">Oui</button><button class="btn ghost small" id="cn">Non</button></div></div>`;
+  document.body.appendChild(o); $("#cy", o).onclick = () => { o.remove(); yes(); }; $("#cn", o).onclick = () => o.remove();
+}
+
+// ---------- démarrage ----------
+Store.loadLocal();
+Voice.init();
+render();
+Store.connect();
+</script></body></html>
