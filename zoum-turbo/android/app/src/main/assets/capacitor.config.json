@@ -1,0 +1,8 @@
+{
+	"appId": "quebec.sdc.ecureuilturbo",
+	"appName": "Zoum Turbo",
+	"webDir": "www",
+	"android": {
+		"allowMixedContent": false
+	}
+}
