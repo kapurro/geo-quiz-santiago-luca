@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Zoum Turbo</string>
+    <string name="title_activity_main">Zoum Turbo</string>
+    <string name="package_name">quebec.sdc.ecureuilturbo</string>
+    <string name="custom_url_scheme">quebec.sdc.ecureuilturbo</string>
+</resources>

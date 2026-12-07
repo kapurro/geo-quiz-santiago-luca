@@ -1,0 +1,16 @@
+{
+  "name": "ecureuil-turbo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Écureuil Turbo — jeu de course hors ligne pour tablette Fire",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11"
+  }
+}

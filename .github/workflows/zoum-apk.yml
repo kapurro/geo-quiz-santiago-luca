@@ -1,0 +1,55 @@
+name: Fabriquer l'APK Zoum Turbo
+
+on:
+  push:
+    branches: [zoum-turbo]
+    paths: ['zoum-turbo/**', '.github/workflows/zoum-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: zoum-turbo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Installer Capacitor
+        run: npm ci
+
+      - name: Copier le jeu dans le projet Android
+        run: npx cap sync android
+
+      - name: Compiler l'APK
+        working-directory: zoum-turbo/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Zoum-Turbo.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zoum-Turbo-apk
+          path: zoum-turbo/Zoum-Turbo.apk
+
+      - name: Publier dans « Releases » (lien facile pour la tablette)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: zoum-v1.0.${{ github.run_number }}
+          name: Zoum Turbo v1.0.${{ github.run_number }}
+          files: zoum-turbo/Zoum-Turbo.apk
+          make_latest: true
+          target_commitish: zoum-turbo
